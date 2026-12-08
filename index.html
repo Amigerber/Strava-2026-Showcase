@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strava 2026 Showcase</title>
+<meta name="claude:search" content="An editorial, scroll-driven showcase of 50 creative projects delivered in 2026 for one client account. A 3D cascade of project cards recedes into depth as you scroll, then an explorer section morphs every project between a budget treemap, monthly columns, a timeline and a ranked chart. Filter by team, play the year back, and open any project for who submitted it, the budget and a link to the final files. Cloud white and dark green with lime accents. Also known as a project portfolio or case study gallery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Raleway:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine-500:#0A211F; --pine-400:#0E2D2A; --cloud-100:#F7F9F2; --spark-500:#D8FF85; --leaf-500:#2A4E45; --leaf-600:#26473F;
+  --font-display:'Inter Tight',sans-serif; --font-body:'Raleway',sans-serif; --font-serif:'Instrument Serif',serif;
+  --radius-pill:999px; --radius-card:16px; --ease:cubic-bezier(.22,.8,.24,1);
+  --primary:var(--spark-500); --background:var(--pine-500); --base:var(--cloud-100);
+  --base-soft:rgba(247,249,242,.8); --base-softer:rgba(247,249,242,.5); --base-softest:rgba(247,249,242,.15);
+  --text-button:var(--pine-500);
+  --surface-default:var(--leaf-500); --surface-hover:var(--leaf-600); --hover-subtle:var(--pine-400);
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--background);color:var(--base);font-family:var(--font-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px circle at var(--mx,70%) var(--my,10%),rgba(216,255,133,.07),transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:0 24px}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+h1,h3{font-family:var(--font-display);font-weight:500;line-height:1}
+.serif{font-family:var(--font-serif);font-weight:400;font-style:italic;color:var(--spark-500)}
+
+.top{padding:28px 0}
+.top svg{height:26px;width:auto;display:block}
+.hero{padding:40px 0 32px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.hero h1{font-size:clamp(3rem,8vw,6.6rem);letter-spacing:-.02em;line-height:.95}
+.stats{display:flex;gap:40px}
+.stat .n{font-family:var(--font-serif);font-size:clamp(2.4rem,4vw,3.4rem);line-height:1;display:block;font-variant-numeric:tabular-nums}
+.stat .l{font:400 14px var(--font-display);color:var(--base-softer)}
+
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--base-softest);border-radius:var(--radius-pill);padding:3px;position:relative}
+.seg button{all:unset;cursor:pointer;height:38px;padding:0 18px;border-radius:var(--radius-pill);font:400 14px var(--font-display);display:inline-flex;align-items:center;position:relative;z-index:1;transition:color .25s}
+.seg button[aria-pressed="true"]{color:var(--text-button);font-weight:500}
+.seg .thumb{position:absolute;top:3px;bottom:3px;left:0;border-radius:var(--radius-pill);background:var(--primary);transition:left .45s var(--ease),width .45s var(--ease)}
+.search{flex:1 1 160px;min-width:130px;height:46px;border-radius:var(--radius-pill);border:1px solid var(--base-softest);background:var(--hover-subtle);color:var(--base);padding:0 22px;font:400 15px var(--font-display);outline:none;transition:border-color .2s}
+.search::placeholder{color:var(--base-softer)}
+.search:focus{border-color:var(--primary)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:14px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;height:38px;padding:0 16px 0 12px;border-radius:var(--radius-pill);border:1px solid var(--base-softest);font:400 14px var(--font-display);display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+.chip:hover{background:var(--hover-subtle)}
+.chip i{width:10px;height:10px;border-radius:50%;display:block;transition:transform .25s var(--ease)}
+.chip:hover i{transform:scale(1.5)}
+.chip small{font-size:12px;color:var(--base-softer);font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--base);color:var(--text-button);border-color:transparent}
+.chip[aria-pressed="true"] small{color:rgba(10,33,31,.6)}
+
+.scrub{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:0 0 18px;font:400 13px var(--font-display);color:var(--base-softer)}
+.scrub .grp2{display:flex;align-items:center;gap:12px;flex:1 1 320px}
+.scrub .grp2.small{flex:0 1 240px}
+.play{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;background:var(--primary);color:var(--text-button);display:grid;place-items:center;flex:none;transition:transform .2s var(--ease)}
+.play:hover{transform:scale(1.08)}
+.play svg{width:14px;height:14px;fill:currentColor}
+.scrub output{min-width:52px;color:var(--base);font-variant-numeric:tabular-nums;font-weight:500}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:22px;background:transparent;cursor:pointer;min-width:90px}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:var(--base-softest)}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--base-softest)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--primary);margin-top:-6px;border:0;box-shadow:0 0 0 4px rgba(216,255,133,.15)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--primary);border:0}
+
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start;padding-bottom:64px}
+.stage{position:relative;background:var(--hover-subtle);border:1px solid var(--base-softest);border-radius:var(--radius-card);padding:12px;min-width:0;overflow:hidden}
+.canvas{position:relative;width:100%;transition:height .65s var(--ease)}
+.canvas.noanim *{transition:none!important}
+
+/* marks */
+.mk,.nm,.am,.grp{position:absolute;transition:left .7s var(--ease),top .7s var(--ease),width .7s var(--ease),height .7s var(--ease),opacity .45s ease,transform .5s var(--ease),filter .2s,background-color .3s}
+.mk{all:unset;box-sizing:border-box;position:absolute;cursor:pointer;border-radius:6px;transition:left .7s var(--ease),top .7s var(--ease),width .7s var(--ease),height .7s var(--ease),opacity .45s ease,transform .5s var(--ease),filter .2s,box-shadow .25s,background-color .3s}
+.mk:hover{filter:brightness(1.12)}
+.mk.live{background-image:repeating-linear-gradient(135deg,rgba(10,33,31,.16) 0 5px,transparent 5px 10px)}
+.mk.sel{box-shadow:inset 0 0 0 3px var(--pine-500),0 0 0 2px var(--cloud-100);z-index:3}
+.mk.bar{border-radius:7px}
+.mk.off,.nm.off,.am.off{opacity:0;transform:scale(.55);pointer-events:none}
+.mk.dim,.nm.dim,.am.dim{opacity:.22}
+.canvas.boot .mk,.canvas.boot .nm,.canvas.boot .am{opacity:0;transform:scale(.55)}
+.nm,.am{pointer-events:none;font:500 12.5px/1.15 var(--font-display);color:var(--pine-500);overflow:hidden;z-index:2;transition-property:left,top,width,height,opacity,transform,color}
+.nm.out{pointer-events:auto;cursor:pointer;font-weight:400;color:var(--base-soft);white-space:nowrap;text-overflow:ellipsis;display:block;line-height:20px}
+.nm.in{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.nm.hide,.am.hide{opacity:0!important}
+.am{font-weight:400;font-size:12px;opacity:.75;font-variant-numeric:tabular-nums;white-space:nowrap}
+.am.out{color:var(--base-softer);opacity:1;line-height:20px}
+.grp{border-radius:10px;background:rgba(247,249,242,.05);pointer-events:none}
+.grp.off{opacity:0;transform:none}
+.grp span{position:absolute;left:10px;top:6px;font:600 12px var(--font-display);letter-spacing:.02em;white-space:nowrap}
+.fx{position:absolute;inset:0;pointer-events:none;font:400 12px var(--font-display);color:var(--base-softer)}
+.fx.fresh{animation:fxin .6s .2s both}
+@keyframes fxin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fx .ln{position:absolute;width:1px;background:var(--base-softest);opacity:.6}
+.fx .lb{position:absolute;white-space:nowrap}
+.fx .cut{position:absolute;width:2px;background:var(--primary);box-shadow:0 0 14px rgba(216,255,133,.6);transition:left .12s linear}
+
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--cloud-100);color:var(--pine-500);border-radius:12px;padding:10px 14px;font:400 13px/1.35 var(--font-display);box-shadow:0 12px 32px rgba(0,0,0,.35);max-width:260px;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+.tip.on{opacity:1;transform:none}
+.tip b{display:block;font-weight:600;font-size:14px;margin-bottom:2px}
+.tip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.tip em{font-style:normal;font-family:var(--font-serif);font-size:20px;display:block;margin-top:4px}
+
+/* panel */
+.panel{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin;background:var(--surface-default);border-radius:var(--radius-card);padding:26px;display:flex;flex-direction:column;gap:14px;min-height:300px}
+.panel>*{animation:pin .45s var(--ease) both}
+.panel>*:nth-child(2){animation-delay:.04s}.panel>*:nth-child(3){animation-delay:.08s}.panel>*:nth-child(4){animation-delay:.12s}.panel>*:nth-child(5){animation-delay:.16s}.panel>*:nth-child(6){animation-delay:.2s}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel .meta{font:500 13px var(--font-display);color:var(--base-softer);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.panel h3{font-size:1.6rem;line-height:1.08;letter-spacing:-.01em}
+.who{font:400 14px/1.4 var(--font-display);color:var(--base-soft)}
+.sum{font-size:.95rem;color:var(--base-soft)}
+.tag{display:inline-flex;align-items:center;gap:7px;font:500 12px var(--font-display);height:24px;padding:0 12px;border-radius:var(--radius-pill);background:rgba(10,33,31,.45);align-self:flex-start}
+.tag i{width:8px;height:8px;border-radius:50%;display:block}
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 12px;border-radius:var(--radius-pill);background:var(--primary);color:var(--text-button);font:500 12px var(--font-display)}
+.big{font-family:var(--font-serif);font-size:3.2rem;line-height:.9;padding-top:14px;border-top:1px solid var(--base-softest);margin-top:auto;font-variant-numeric:tabular-nums}
+.viz{display:grid;gap:10px}
+.vz{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;font:400 12px var(--font-display);color:var(--base-softer)}
+.vz .tr{height:6px;border-radius:6px;background:rgba(10,33,31,.45);overflow:hidden}
+.vz .tr i{display:block;height:100%;width:0;border-radius:6px;transition:width .9s var(--ease) .15s}
+.vz b{font-weight:500;color:var(--base);font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:var(--radius-pill);font:500 14px var(--font-display);text-decoration:none;height:46px;padding:0 22px;background:var(--primary);color:var(--text-button);align-self:flex-start;transition:transform .2s var(--ease),filter .2s}
+.btn:hover{filter:brightness(.94);transform:translateY(-2px)}
+.btn--ghost{background:transparent;border:1px solid var(--base-softer);color:var(--base);font-weight:400}
+.btn--ghost:hover{background:var(--primary);color:var(--text-button);border-color:transparent}
+.hint{font:400 13px var(--font-display);color:var(--base-softer)}
+.top3{display:flex;flex-direction:column;gap:2px;margin:0 -10px}
+.top3 button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:10px;border-radius:10px;font:400 14px var(--font-display);transition:background .2s,transform .2s var(--ease)}
+.top3 button:hover{background:var(--surface-hover);transform:translateX(4px)}
+.top3 b{font-weight:500;white-space:nowrap}
+.top3 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.close{all:unset;cursor:pointer;font:400 13px var(--font-display);color:var(--base-softer)}
+.close:hover{color:var(--base)}
+.empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--base-softer);font:400 16px var(--font-display);pointer-events:none;opacity:0;transition:opacity .3s}
+.empty.on{opacity:1}
+
+
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.pg button{all:unset;cursor:zoom-in;display:block;border-radius:10px;overflow:hidden;background:#fff;line-height:0;box-shadow:0 0 0 1px rgba(10,33,31,.1)}
+.pg button.w{grid-column:1/-1}
+.pg img{width:100%;height:auto;display:block}
+.pg button:focus-visible{outline:2px solid var(--primary)}
+#lb{position:fixed;inset:0;z-index:99;background:rgba(10,33,31,.92);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;background:#fff}
+.hr .fbq{font:italic 400 1rem/1.3 var(--font-serif);color:var(--base);border-left:3px solid var(--primary);padding-left:12px;display:grid;gap:4px}
+.hr .fbq small{font:400 11px var(--font-display);font-style:normal;color:var(--base-softer)}
+.fb{margin:0;border-left:3px solid var(--primary);padding:2px 0 2px 14px;display:grid;gap:6px}
+.fb p{font:italic 400 1.05rem/1.35 var(--font-serif);color:var(--base)}
+.fb cite{font:400 12px var(--font-display);font-style:normal;color:var(--base-softer)}
+.pb{display:grid;gap:10px;border-top:1px solid var(--base-softest);padding-top:14px}
+.pb h4{font:500 12px var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--base-softer);display:flex;justify-content:space-between;gap:8px}
+.pb h4 em{font-style:normal;text-transform:none;letter-spacing:0}
+.pb-big{font-family:var(--font-serif);font-size:2.3rem;line-height:1;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pb-big small{font:400 12px var(--font-display);color:var(--base-softer)}
+.pb-r{display:grid;grid-template-columns:minmax(0,1fr) 54px auto;gap:10px;align-items:center;font:400 12px var(--font-display)}
+.pb-r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pb-r .tr{height:6px;border-radius:6px;background:rgba(10,33,31,.45);overflow:hidden}
+.pb-r .tr i{display:block;height:100%;width:0;border-radius:6px;transition:width .9s var(--ease) .15s}
+.pb-r b{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.pb-n{font:400 11px var(--font-display);color:var(--base-softer);line-height:1.4}
+.pt{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;font:400 13px var(--font-display)}
+.pt u{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:500 10px var(--font-display);text-decoration:none;color:var(--pine,#0A211F)}
+.pt span small{display:block;font-size:11px;color:var(--base-softer)}
+.pt b{font-weight:500;font-variant-numeric:tabular-nums;font-size:12px}
+.est{font:400 12px var(--font-display);color:var(--base-softer);margin-top:-4px}
+.brk-sec{padding:64px 0 24px}
+.brk-h{font:500 clamp(2rem,4.2vw,3.4rem)/1 var(--font-display);letter-spacing:-.02em;margin-bottom:28px}
+.brk-h em{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--spark-500,#D8FF85)}
+.brk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bk{background:var(--surface-default);border-radius:var(--radius-card);padding:28px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.bk header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.bk h3{font:500 1.15rem var(--font-display)}
+.bk-sub{font:400 12px var(--font-display);color:var(--base-softer)}
+.bk-big{font-family:var(--font-serif);font-size:clamp(3rem,6vw,4.6rem);line-height:.9;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.bk-big small{font:400 13px var(--font-display);color:var(--base-softer)}
+.stack-bar{display:flex;height:14px;border-radius:14px;overflow:hidden;gap:2px;background:rgba(10,33,31,.45)}
+.stack-bar i{display:block;height:100%;transition:width .7s var(--ease);min-width:2px}
+.bk-rows{display:grid;gap:12px}
+.bk-r{display:grid;grid-template-columns:minmax(120px,150px) 1fr auto 44px;gap:12px;align-items:center;font:400 13px var(--font-display)}
+.bk-rows--cr .bk-r{grid-template-columns:minmax(120px,150px) 1fr auto 44px}
+.bk-r .tn{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.bk-r .tn i{width:8px;height:8px;border-radius:50%;flex:none}
+.bk-r .tr{height:8px;border-radius:8px;background:rgba(10,33,31,.45);overflow:hidden}
+.bk-r .tr i{display:block;height:100%;border-radius:8px;transition:width .7s var(--ease)}
+.bk-r b{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.bk-r em{font-style:normal;color:var(--base-softer);text-align:right;font-variant-numeric:tabular-nums}
+.bk-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--base-softest);padding-top:18px;margin-top:auto}
+.bk-foot span{display:block;font:400 12px var(--font-display);color:var(--base-softer);margin-bottom:4px}
+.bk-foot b{font:500 1.05rem var(--font-display);font-variant-numeric:tabular-nums}
+@media(max-width:900px){.brk{grid-template-columns:minmax(0,1fr)}.bk{padding:22px}.bk-r,.bk-rows--cr .bk-r{grid-template-columns:minmax(92px,120px) 1fr auto}.bk-r em{display:none}}
+footer{border-top:1px solid var(--base-softest);padding:24px 0 48px;color:var(--base-softer);font:400 13px var(--font-display);position:relative;z-index:1}
+
+@media(max-width:960px){
+  .main{grid-template-columns:minmax(0,1fr)}
+  .panel{position:static;min-height:0;order:-1}
+}
+@media(max-width:700px){.wrap{padding:0 16px}.stats{gap:28px}.hero{padding-top:20px}.stage{padding:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important}}
+
+/* light hero */
+.light{--background:#F7F9F2;--base:#0A211F;--base-soft:rgba(10,33,31,.8);--base-softer:rgba(10,33,31,.5);--base-softest:rgba(10,33,31,.14);
+  --primary:#0A211F;--text-button:#F7F9F2;--hover-subtle:#EEF3E4;--surface-default:#E6ECD6;--surface-hover:#DDE6C8;background:var(--background);color:var(--base)}
+.light .serif{color:var(--pine-500);background:var(--spark-500);padding:0 .14em;border-radius:.14em}
+.hero2{position:relative;z-index:2}
+.pin{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.zone{position:absolute;left:50%;top:11%;bottom:8%;width:var(--zw,600px);transform:translateX(-50%);z-index:1;touch-action:pan-y;outline:none;border-radius:28px}
+.zone:focus-visible{box-shadow:inset 0 0 0 2px var(--primary)}
+.hc{touch-action:pan-y}
+.hbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 40px;z-index:5}
+.hbar svg{height:24px;width:auto;display:block}
+.hbar .legend{padding:0;justify-content:center;flex:1}
+.hbar .btn{height:40px;font-size:13px;padding:0 18px}
+.hbar .chip small{display:none}.hbar .chip{height:36px;font-size:13px}
+.hl{position:absolute;left:40px;bottom:84px;max-width:min(360px,var(--side,360px));z-index:4}
+.hl h1{font-size:clamp(2.2rem,calc(var(--side,360px)/5.7),5.8rem);letter-spacing:-.025em;line-height:.92}
+.hl .hs{margin-top:20px;font:400 14px var(--font-display);color:var(--base-softer);display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.hl .hs b{font-family:var(--font-serif);font-weight:400;font-size:2rem;color:var(--base);margin-right:6px;font-variant-numeric:tabular-nums}
+.ord{margin-top:18px;display:flex;gap:4px;font:400 13px var(--font-display);color:var(--base-softer);align-items:center}
+.ord button{all:unset;cursor:pointer;padding:5px 11px;border-radius:var(--radius-pill);border:1px solid transparent;transition:background .2s,color .2s}
+.ord button:hover{color:var(--base)}
+.ord button[aria-pressed="true"]{border-color:var(--base-softest);color:var(--base)}
+.hr{position:absolute;right:40px;bottom:84px;width:min(280px,var(--side,280px));z-index:4;display:flex;flex-direction:column;gap:12px}
+.hr .idx{font-family:var(--font-serif);font-size:4.4rem;line-height:.85;font-variant-numeric:tabular-nums}
+.hr .idx small{font:400 14px var(--font-display);color:var(--base-softer);margin-left:8px}
+.hr .who{color:var(--base-soft)}
+.hr .sum{font-size:.92rem;color:var(--base-soft);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.hr .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hr .swap{animation:pin .5s var(--ease) both}
+.hprog{position:absolute;left:40px;right:40px;bottom:36px;height:2px;background:var(--base-softest);z-index:4}
+.hprog i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--pine-500)}
+.hhint{position:absolute;left:0;right:0;bottom:46px;text-align:center;font:400 12px var(--font-display);color:var(--base-softer);z-index:4;letter-spacing:.06em;text-transform:uppercase;transition:opacity .4s}
+.stack{position:absolute;left:50%;bottom:19vh;width:0;height:0;--cw:520px;--ch:312px}
+.hc{position:absolute;bottom:0;left:calc(var(--cw)/-2);width:var(--cw);height:var(--ch);border-radius:18px;overflow:hidden;cursor:pointer;color:var(--pine-500);
+  padding:calc(var(--cw)*.04);transform-origin:50% 100%;will-change:transform,opacity;box-shadow:0 28px 50px -24px rgba(10,33,31,.45),0 0 0 1px rgba(10,33,31,.06);display:flex;flex-direction:column;justify-content:space-between}
+.hc::after{content:"";position:absolute;inset:0;background:var(--pine-500);opacity:var(--sh,0);pointer-events:none}
+.hc.live::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(135deg,rgba(10,33,31,.1) 0 8px,transparent 8px 16px);pointer-events:none}
+.hc.dim{filter:saturate(.3) brightness(1.1)}
+.hc-top{display:flex;gap:12px;align-items:baseline;position:relative;z-index:1}
+.hc-n{font:500 calc(var(--cw)*.024)/1 var(--font-display);opacity:.55;font-variant-numeric:tabular-nums;min-width:1.6em}
+.hc-name{flex:1;min-width:0;font:500 calc(var(--cw)*.038)/1.12 var(--font-display);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc.focus .hc-name{white-space:normal;overflow:visible;text-overflow:clip}
+.hc-am{font:500 calc(var(--cw)*.034)/1 var(--font-display);font-variant-numeric:tabular-nums;transition:opacity .3s}
+.hc.focus .hc-am{opacity:0}
+.hc-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;opacity:0;transition:opacity .35s;position:relative;z-index:1}
+.hc.focus .hc-bot{opacity:1}
+.hc-big{font-family:var(--font-serif);font-size:calc(var(--cw)*.2);line-height:.82;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.hc-meta{text-align:right;font:500 calc(var(--cw)*.024) var(--font-display);display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.hc-meta .tag{background:rgba(10,33,31,.12);color:var(--pine-500);height:auto;padding:5px 12px;font-size:inherit}
+.hc-img{position:absolute;right:calc(var(--cw)*.035);top:calc(var(--cw)*.035);bottom:calc(var(--cw)*.035);width:54%;--g:calc(var(--cw)*.02);container-type:size;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(8px) scale(.98);transition:opacity .45s,transform .6s var(--ease);z-index:1}
+.hc-img .bd{display:flex;gap:var(--g);align-items:center}
+.hc-img.row .bd{width:min(100cqw,calc(100cqh*var(--s) + var(--n1)*var(--g)))}
+.hc-img.col .bd{flex-direction:column;width:min(100cqw,calc((100cqh - var(--n1)*var(--g))/var(--s)))}
+.hc-img img{display:block;min-width:0;border-radius:calc(var(--cw)*.018);box-shadow:0 12px 24px -12px rgba(10,33,31,.5),0 0 0 1px rgba(10,33,31,.08)}
+.hc-img.row img{flex:var(--ar) 1 0%;height:auto}
+.hc-img.col img{width:100%;height:auto}
+.hc.focus .hc-img{opacity:1;transform:none}
+.hc.img.focus .hc-top{max-width:calc(var(--cw)*.3)}
+.hc.focus .hc-name{text-wrap:balance;overflow-wrap:normal;hyphens:none}
+.hc.img.focus .hc-am{display:none}
+.hc.img .hc-bot{flex-direction:column;align-items:flex-start;justify-content:flex-end;max-width:calc(var(--cw)*.335)}
+.hc.img .hc-meta{text-align:left;align-items:flex-start}
+.hc.img .hc-big{font-size:calc(var(--cw)*.082);white-space:nowrap}
+.hempty{position:absolute;inset:0;display:grid;place-items:center;font:400 16px var(--font-display);color:var(--base-softer);opacity:0;pointer-events:none}
+.hempty.on{opacity:1}
+
+.dark{position:relative;z-index:1;background:var(--pine-500);color:var(--base-dark,#F7F9F2);padding-top:72px}
+.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:36px}
+.dhead h2{font:500 clamp(2.6rem,6vw,4.8rem)/.95 var(--font-display);letter-spacing:-.02em}
+@media(max-width:900px){
+  .hbar{padding:16px 20px;flex-wrap:wrap}.hbar .legend{order:3;flex-basis:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  .hl{left:20px;top:112px;bottom:auto;max-width:none}.hl h1{font-size:2.6rem}.hl .hs,.ord{display:none}
+  .hr{left:20px;right:20px;width:auto;bottom:62px;gap:8px}.hr .idx{font-size:2.6rem;display:none}.hr .sum{-webkit-line-clamp:2}
+  .hprog{left:20px;right:20px;bottom:28px}.hhint{display:none}.stack{bottom:30vh}
+}
+</style>
+</head>
+<body>
+<section class="hero2 light" id="hero">
+  <div class="pin">
+    <div class="hbar">
+      <span role="img" aria-label="Superside"><svg viewBox="0 0 1920 690" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M998.8 336.6C999.1 282.21 963.16 245.96 911.23 245.96C856.54 245.96 816.91 286.52 816.91 340.9C816.91 395.28 857.16 436.46 912.77 436.46C953.94 436.46 986.82 414.33 998.18 374.08H959.47C953.63 391.29 936.74 400.2 914.61 400.2C883.89 400.2 862.69 381.15 859 353.5H997.26C998.18 347.66 998.8 344.9 998.8 336.6ZM860.54 320.93C866.68 296.65 886.03 281.6 910.93 281.6C935.83 281.6 954.86 297.27 958.55 320.93H860.54ZM1645.32 400.19C1614.6 400.19 1593.39 381.14 1589.7 353.49H1727.96C1728.89 347.65 1729.5 344.89 1729.5 336.59C1729.81 282.2 1693.86 245.95 1641.94 245.95C1587.24 245.95 1547.61 286.51 1547.61 340.89C1547.61 395.27 1587.86 436.45 1643.47 436.45C1684.64 436.45 1717.53 414.32 1728.89 374.07H1690.17C1684.34 391.28 1667.43 400.19 1645.32 400.19ZM1641.63 281.59C1666.82 281.59 1685.56 297.26 1689.25 320.92H1591.24C1597.39 296.64 1616.75 281.59 1641.63 281.59ZM1489.23 270.83C1474.17 255.16 1453.59 245.94 1429.62 245.94C1378.93 245.94 1339.6 286.81 1339.6 341.81C1339.6 396.81 1380.16 436.44 1429.62 436.44C1453.29 436.44 1474.17 427.22 1489.23 411.55V432.68H1530.09V194.35H1489.23V270.84V270.83ZM1434.85 398.97C1403.51 398.97 1381.08 375.31 1381.08 341.82C1381.08 308.33 1403.51 284.67 1434.85 284.67C1466.19 284.67 1489.54 308.01 1489.54 341.82C1489.54 375.63 1466.8 398.97 1434.85 398.97ZM1325.62 214.43C1325.62 228.24 1315.68 238.18 1301.87 238.18C1288.06 238.18 1277.85 228.52 1277.85 214.71C1277.85 200.9 1287.79 190.96 1301.87 190.96C1315.95 190.96 1325.62 200.62 1325.62 214.43ZM1282.22 249.88H1321.24V432.7H1282.22V249.89V249.88ZM1191.74 279.45C1169.62 279.45 1165.62 293.58 1165.62 300.34C1165.62 309.56 1172.69 315.7 1192.04 320.62L1214.16 326.46C1247.96 335.68 1263.63 352.27 1263.63 378.69C1263.32 413.1 1235.98 436.45 1197.26 436.45C1158.54 436.45 1126.9 417.09 1122.6 375.92H1156.09C1160.08 393.74 1174.22 402.96 1194.8 402.96C1213.85 402.96 1224.91 394.36 1224.91 382.07C1224.91 371.93 1217.54 365.79 1198.49 360.56L1176.98 354.41C1145.95 345.5 1127.51 330.44 1127.51 301.56C1127.51 265.92 1155.78 245.95 1191.11 245.95C1226.44 245.95 1256.86 268.99 1263.01 300.03L1263.93 304.64H1227.98L1227.06 302.18C1221.84 288.35 1209.55 279.44 1191.73 279.44L1191.74 279.45ZM1121.64 286C1121.64 286 1113.72 283.44 1103.25 283.44C1074.67 283.44 1056.55 301.8 1056.55 331.6V432.69H1015.99V249.89H1056.55V271.4C1068.23 254.5 1084.2 245.97 1103.56 245.97C1112.8 245.97 1121.64 248.74 1121.64 248.74V286.02V286ZM775.72 272.25C759.43 255.39 736.7 245.88 713.04 245.88C689.38 245.88 667.87 256 653.12 274.7V249.87H612.56V498.82H653.12V408.38C668.18 426.47 688.76 436.58 713.04 436.58C761.27 436.58 801.52 398.56 801.52 341.24C801.52 314.25 792.3 289.73 775.72 272.25ZM707.2 398.87C675.86 398.87 653.12 374.96 653.12 341.24C653.12 307.52 675.86 283.6 706.89 283.6C737.92 283.6 760.97 308.43 760.97 341.24C760.97 374.05 738.84 398.87 707.2 398.87ZM587.98 432.69H546.81V416.48C535.13 429.38 518.54 436.45 498.57 436.45C458.32 436.45 428.21 408.8 428.21 363.63V288.89H469.38V359.03C469.38 387.6 487.2 398.67 507.48 398.67C531.75 398.67 546.81 381.77 546.81 354.73V249.88H587.98V432.7V432.69ZM412.72 369.65C415.69 412.79 377.36 436.72 347.76 436.65C333.59 436.62 318.1 431.03 305.21 422.07L284.72 407.85C268.87 397.03 264.33 395.17 258.35 395.15C243.87 395.11 234.49 405.26 235.4 418.51C235.72 423.13 235.89 426.83 240.05 432.39L196.06 432.28C192.8 426.11 191.04 418.71 190.59 412.24C188.49 381.74 214.86 353.15 253.89 353.24C269.95 353.28 286.65 358.25 299.9 367.83L329.04 388.85C334.65 392.56 339.18 394.42 345.48 394.44C363.74 394.48 370.19 378.48 369.47 368C369 361.22 365.43 355.05 359.47 350.72L301.79 308.37C285.56 296.62 275.75 277.5 274.37 257.47C271.41 214.33 309.73 190.4 339.33 190.47C353.5 190.5 368.99 196.09 381.88 205.05L402.37 219.27C418.22 230.09 422.76 231.95 428.74 231.96C443.22 232 450.92 221.85 450.01 208.6C449.69 203.98 449.52 200.28 445.36 194.72L489.35 194.83C492.61 201 499.04 238.77 472.42 260.29C436.52 289.31 400.42 268.86 387.18 259.27L358.04 238.25C352.43 234.54 347.9 232.68 341.6 232.66C323.34 232.62 316.89 248.62 317.59 258.79C318.06 265.57 321.65 272.05 327.3 276.37L385.29 318.72C401.5 330.16 411.35 349.9 412.71 369.62L412.72 369.65Z" fill="currentColor"/>
+</svg>
+</span>
+      <div class="legend" id="legendH"></div>
+      <a class="btn" href="#explore" id="goExplore">Explore the data ↓</a>
+    </div>
+    <div class="hl">
+      <h1>Strava <span class="serif">2026</span></h1>
+      <div class="hs"><span><b id="sN">0</b>projects</span><span><b id="sB">$0</b>budget</span></div>
+      <div class="ord" id="ord" role="group" aria-label="Order"><span>Order</span><button data-o="budget" aria-pressed="true">Biggest</button><button data-o="new" aria-pressed="false">Newest</button><button data-o="old" aria-pressed="false">Oldest</button></div>
+    </div>
+    <div id="lb" role="dialog" aria-label="Image preview"></div>
+<div class="zone" id="zone" tabindex="0" aria-label="Project cards. Scroll or use arrow keys to browse."></div>
+    <div class="stack" id="stack"></div>
+    <div class="hempty" id="hempty">Nothing matches.</div>
+    <aside class="hr" id="hr" aria-live="polite"></aside>
+    <div class="hhint" id="hhint">Hover the cards and scroll</div>
+    <div class="hprog"><i id="hprog"></i></div>
+  </div>
+</section>
+<section class="dark" id="explore">
+<div class="wrap">
+  <div class="dhead"><h2>Explore <span class="serif">the work</span></h2>
+    <div class="stats"><div class="stat"><span class="n" id="eN">0</span><span class="l">projects</span></div><div class="stat"><span class="n" id="eB">$0</span><span class="l">budget</span></div></div>
+  </div>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="View" id="views">
+      <span class="thumb" id="thumb"></span>
+      <button data-v="map" aria-pressed="true">Budget</button>
+      <button data-v="month" aria-pressed="false">Monthly</button>
+      <button data-v="time" aria-pressed="false">Timeline</button>
+      <button data-v="list" aria-pressed="false">Ranked</button>
+    </div>
+    <input class="search" id="q" type="search" placeholder="Search" aria-label="Search projects">
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="scrub">
+    <div class="grp2">
+      <button class="play" id="play" aria-label="Play the year"><svg viewBox="0 0 14 14" id="playIcon"><path d="M2 1l11 6-11 6z"/></svg></button>
+      <input type="range" id="t" min="0" max="341" value="341" aria-label="Scrub through the year">
+      <output id="tOut">8 Dec</output>
+    </div>
+    <label class="grp2 small">Min budget
+      <input type="range" id="mb" min="0" max="34000" step="250" value="0" aria-label="Minimum budget">
+      <output id="mbOut">$0</output>
+    </label>
+  </div>
+
+  <div class="main">
+    <div class="stage" id="stage">
+      <div class="canvas boot" id="canvas">
+        <div id="grps"></div>
+        <div class="fx" id="fx"></div>
+        <div id="marks"></div>
+        <div class="empty" id="empty">Nothing matches.</div>
+      </div>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+
+  <section class="brk-sec" aria-labelledby="brkH">
+    <h2 id="brkH" class="brk-h">Where the money <em>went</em></h2>
+    <div class="brk" id="brk"></div>
+  </section>
+
+  <footer>Budget is the USD charged at close, or estimated while in progress. Hatched = in progress. Data as of 8 Dec 2026.</footer>
+</div>
+</section>
+<div class="tip" id="tip"></div>
+
+<script>
+const DATA = [{"id": 490373, "name": "Q1 27 Promo", "status": "ONGOING", "created": "2026-11-24", "completed": null, "pm": "Ivy Cabrera", "requesters": ["Stephanie Dureau", "Lily Janson"], "strava_team": "Retention", "team_inferred": true, "summary": "Creative for both waves of the January 2027 promo, where Wave 1 builds on the existing promo creative system and Wave 2 reuses it with only the discount depth changed per test cell.", "deliverables": ["4 unique emails (2 per phase), each with 4 subject line and preheader options", "Top of Feed, Top of Progress Tab and Overlay assets, 1 per phase each (6 in total)", "Figma file plus exported assets"], "links": [{"label": "Deliverables folder (Drive)", "url": "https://drive.google.com/drive/folders/1LnCJyPPZ3ww54rzG0aCmiE2Fs6Op5W2D", "kind": "drive"}, {"label": "Briefing recording", "url": "https://drive.google.com/file/d/1FfxD4SRbYdosk4SFnyImtIj6n5fAYrYw/view", "kind": "drive"}, {"label": "Subscription Style Guide (reference)", "url": "https://www.figma.com/design/zq7eDHz8FIusfDQCBDa89x/Strava-Brand-Guidelines---Style-Guides?node-id=9743-58135&t=YfWmzWNUBUeXKrtU-4", "kind": "figma"}], "budget": {"usd_best": 12743, "usd_high": 13737, "usd_charged": 5225.01, "credits_best": 159.2875, "credits_charged": 65.31, "hours_logged": 55.0}, "comps": [["Copywriting Emails", 39.9, 43.89], ["Design Email", 39.9, 43.89], ["Design Dorado", 5, 5.5], ["Copywriting Dorados", 14.63, 16.09]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 16}, {"n": "Amori Gerber", "r": "Designer", "h": 13.5}, {"n": "Sofia Iezzi", "r": "Creative", "h": 9}, {"n": "Agustina Boer", "r": "Designer", "h": 2.75}], "gal": [["img/490373.jpg", 427, 760]]}, {"id": 478124, "name": "SSKU/Runna Upsell - New Years", "status": "ONGOING", "created": "2026-11-17", "completed": null, "pm": "Maria Reinosa", "requesters": ["Stephanie Dureau", "Sydney Crawford"], "strava_team": "Growth Marketing", "team_inferred": true, "summary": "A persona-based New Year campaign upselling the SuperSKU bundle, with each persona given a different angle and each cohort a different offer, plus a trial where users are eligible.", "deliverables": ["4 Dorados", "1 email", "JPG exports and a 60% badge PNG", "L10 document"], "links": [{"label": "Project folder (Drive)", "url": "https://drive.google.com/drive/folders/10AYu5l6B4xPLUBuzLaYqTXRSnLD2fn6e", "kind": "drive"}, {"label": "Briefing recording", "url": "https://drive.google.com/file/d/1FGyP9ReL3oQYQpu5eqZvPG97kpZK8syy/view", "kind": "drive"}], "budget": {"usd_best": 4709.2, "usd_high": 5055.2, "usd_charged": 4745.0, "credits_best": 58.865, "credits_charged": 59.31, "hours_logged": 50.5}, "comps": [["Copywriting Dorados + Email", 19.95, 21.95], ["Design Emails + Dorados", 14.63, 16.09]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 15.75}, {"n": "Vinay Pittampally", "r": "Designer", "h": 14}, {"n": "Amori Gerber", "r": "Designer", "h": 5}, {"n": "Agustina Boer", "r": "Designer", "h": 0.5}], "gal": [["assets/478124/01.jpg", 640, 249], ["assets/478124/02.jpg", 320, 400], ["assets/478124/03.jpg", 320, 400], ["assets/478124/04.jpg", 1000, 331], ["assets/478124/05.jpg", 1000, 331], ["assets/478124/06.jpg", 1000, 331]]}, {"id": 476376, "name": "Winter Sports Carousels", "status": "ONGOING", "created": "2026-11-17", "completed": null, "pm": "Maria Reinosa", "requesters": ["Brittany Hamilton", "Stephanie Dureau", "Adrianne Offril"], "strava_team": "Social", "team_inferred": true, "summary": "Five Instagram carousels showing indoor and winter sports to encourage athletes to track their winter training on Strava.", "deliverables": ["5 Instagram carousels (design and copy), 4x5", "Figma file plus exported assets"], "links": [{"label": "Project folder (Drive)", "url": "https://drive.google.com/drive/folders/1Cgvx--jGVF0LmNRQtzfCoPEtb_R1NqxP", "kind": "drive"}, {"label": "Briefing doc", "url": "https://docs.google.com/document/d/1eQAPjemaiFLOlYeBpvinIItd5RPeElvsHY3GP3m_Rc4/edit?tab=t.avtny3hmber0", "kind": "other"}, {"label": "Kick-off meeting notes", "url": "https://docs.google.com/document/d/1dpPwSMpnlTTQP6qTyV1mlHcmgSsoh9VbDYrAjN69o2I/edit?tab=t.r1abivym5s89", "kind": "other"}, {"label": "Briefing recording", "url": "https://drive.google.com/file/d/1Lz3PwWY6a1CbMREDGDXLwmqghEqwg1cZ/view", "kind": "drive"}], "budget": {"usd_best": 9207.6, "usd_high": 11126.6, "usd_charged": 5816.01, "credits_best": 115.095, "credits_charged": 72.7, "hours_logged": 60.45}, "comps": [["Carousels Copywriting", 53.2, 70], ["Carousels Design", 23.94, 26.33]], "team": [{"n": "Drew Soglo", "r": "Creative", "h": 15.5}, {"n": "Sofia Iezzi", "r": "Creative", "h": 11}, {"n": "Danielle Houston", "r": "Copywriter", "h": 8.5}, {"n": "Vinay Pittampally", "r": "Designer", "h": 6.5}, {"n": "Amori Gerber", "r": "Designer", "h": 4}, {"n": "Agustina Boer", "r": "Designer", "h": 3.5}], "gal": []}, {"id": 476340, "name": "Sub Onboarding", "status": "ONGOING", "created": "2026-11-16", "completed": null, "pm": "Maria Reinosa", "requesters": ["Stephanie Dureau", "Molly Fernandez"], "strava_team": "Growth Marketing", "team_inferred": true, "summary": "Onboarding emails for Runna-trial-eligible subscribers, aimed at driving incremental Runna trial starts without harming guardrail metrics, with the scope expanding to a welcome email plus a progress email.", "deliverables": ["3 emails (copy and design)", "Figma file, exported assets and L10"], "links": [{"label": "EXT Figma (delivery)", "url": "https://www.figma.com/design/BOvRMtWKYHGq7Sul4TdS6Z/EXT_476340_Strava_Sub-Onboarding_Superside?node-id=2059-2743#2029968700", "kind": "figma"}, {"label": "Project folder (Drive)", "url": "https://drive.google.com/drive/folders/1b3uzVFJHFM_t6qN4bBi97ywZCYFsw-Ym", "kind": "drive"}, {"label": "Briefing doc", "url": "https://docs.google.com/document/d/1GY9LBla3r9daJrLYHcDDMrL4TPxGYcnN0YxczPL8v5Y/edit?tab=t.0", "kind": "other"}, {"label": "Kick-off meeting notes", "url": "https://docs.google.com/document/d/1-I9SwVu4ZXS-htCAhfuCfvfFTVyy_7_9TGEteJ9VmcI/edit?usp=sharing", "kind": "other"}, {"label": "Briefing recording", "url": "https://drive.google.com/file/d/1O8Br4q0kkEjdql9zQJkXD6YiH9mEa8F_/view", "kind": "drive"}, {"label": "Onboarding email examples (reference)", "url": "https://www.figma.com/design/rzi9szE4sVpZmWxJYBlqIb/Onboarding-Email-Examples?node-id=0-1&p=f&t=xyVAvP0pYy5IozkU-0", "kind": "figma"}], "budget": {"usd_best": 10060, "usd_high": 10858, "usd_charged": 4930.02, "credits_best": 125.75, "credits_charged": 61.63, "hours_logged": 51.75}, "comps": [["Copywriting for Emails", 39.9, 43.89], ["Design for Emails", 39.9, 43.89]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 22.25}, {"n": "Vinay Pittampally", "r": "Designer", "h": 13}, {"n": "Agustina Boer", "r": "Designer", "h": 2.25}, {"n": "Amori Gerber", "r": "Designer", "h": 2}], "gal": [["assets/476340/01.jpg", 528, 1000], ["assets/476340/02.jpg", 377, 1000], ["assets/476340/03.jpg", 373, 1000], ["assets/476340/04.jpg", 291, 1000]]}, {"id": 453581, "name": "General Training Upsell - Runna Value Positioning", "status": "CLOSED", "created": "2026-11-03", "completed": "2026-12-02", "pm": "Maria Reinosa", "requesters": ["Stephanie Dureau", "Sydney Crawford"], "strava_team": "Growth Marketing", "team_inferred": true, "summary": "A single upsell email positioning Runna's value to drive incremental Runna trial starts.", "deliverables": ["1 email (copy and design)", "Figma file, exported assets and L10"], "links": [{"label": "Project folder (Drive)", "url": "https://drive.google.com/drive/folders/1oAqXhMTtBTGXESLNfcKO7s2UL9rrXKuA", "kind": "drive"}, {"label": "Briefing call recording", "url": "https://drive.google.com/file/d/1u4v1LFCOdZwgv5mQbQOw4-sSotXTc56U/view", "kind": "drive"}], "budget": {"usd_best": 2548.4, "usd_high": 2734.4, "usd_charged": 2752.0, "credits_best": 31.855, "credits_charged": 34.4, "hours_logged": 29.15}, "comps": [["Email Copy", 9.31, 10.24], ["Email Design", 9.31, 10.24]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 10}, {"n": "Vinay Pittampally", "r": "Designer", "h": 6}, {"n": "Amori Gerber", "r": "Designer", "h": 5}], "gal": [["assets/453581/01.jpg", 1000, 409], ["assets/453581/02.jpg", 828, 538]]}, {"id": 446794, "name": "SSKU Upsell in Runna Onboarding", "status": "ONGOING", "created": "2026-10-30", "completed": null, "pm": "Maria Reinosa", "requesters": ["Stephanie Dureau", "Sydney Crawford"], "strava_team": "Growth Marketing", "team_inferred": true, "summary": "A Runna onboarding welcome email with a SuperSKU upsell, tested 50/50 against the standard email.", "deliverables": ["1 email (copy and design)", "Figma file, exported assets and L10"], "links": [{"label": "Project folder (Drive)", "url": "https://drive.google.com/drive/folders/1tBGhFu5yiH80xnI-VqXpnOVlk-P-H2Yc", "kind": "drive"}, {"label": "Briefing call recording", "url": "https://drive.google.com/file/d/1u4v1LFCOdZwgv5mQbQOw4-sSotXTc56U/view", "kind": "drive"}, {"label": "Superside CRM email template (reference)", "url": "https://www.figma.com/design/s912OW6r4rxxkETDBsQtSP/Superside-CRM-Brand-and-Email-Guide?t=ncsCbzPnftRhnycB-0", "kind": "figma"}], "budget": {"usd_best": 2286.4, "usd_high": 2446.4, "usd_charged": 2446.4, "credits_best": 28.58, "credits_charged": 30.58, "hours_logged": 31.08}, "comps": [["Copywriting Email", 8, 8.8], ["Design Email", 8, 8.8]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 12.5}, {"n": "Vinay Pittampally", "r": "Designer", "h": 6}, {"n": "Amori Gerber", "r": "Designer", "h": 3.5}, {"n": "Agustina Boer", "r": "Designer", "h": 0.5}], "gal": [["assets/446794/01.jpg", 1000, 373], ["assets/446794/02.jpg", 640, 910], ["assets/446794/03.jpg", 828, 446]]}, {"id": 418881, "name": "IG Broadcast Channel Social Post", "status": "CLOSED", "created": "2026-10-14", "completed": "2026-11-03", "pm": "Maria Reinosa", "requesters": ["Brittany Hamilton", "Stephanie Dureau"], "strava_team": "Social", "team_inferred": true, "summary": "A two-frame Instagram post inviting followers to join the Strava Aid Station Instagram Broadcast Channel.", "deliverables": ["1 Instagram post with 2 frames, 1080x1350", "Figma file plus exported assets"], "links": [{"label": "EXT Figma (delivery)", "url": "https://www.figma.com/design/XMg6l19C07xxmezQM1hwpW/-EXT--Strava-418881---IG-Broadcast-Channel-Social-Post?node-id=22001-333", "kind": "figma"}, {"label": "Project folder (Drive)", "url": "https://drive.google.com/drive/folders/1m5SC3iJkgS7Y9JlTGc-L9kDGm_qY87ot", "kind": "drive"}, {"label": "Briefing doc", "url": "https://docs.google.com/document/d/1zXdw4XBXxoy7PlxWWl2kl4YSjQZawBIEy25WQWR5Ang/edit?tab=t.0", "kind": "other"}, {"label": "Briefing call recording", "url": "https://drive.google.com/file/d/105LCfyGzumvPPb5RCPJELhgeD03jjfkQ/view", "kind": "drive"}], "budget": {"usd_best": 1728, "usd_high": 1848, "usd_charged": 1728, "credits_best": 21.6, "credits_charged": 21.6, "hours_logged": 18.9}, "comps": [["Instagram Post", 6, 6.6], ["Copywriting Instagram Post", 6, 6.6]], "team": [{"n": "Amori Gerber", "r": "Designer", "h": 5.5}, {"n": "Danielle Houston", "r": "Copywriter", "h": 4.75}, {"n": "Agustina Boer", "r": "Designer", "h": 0.5}], "gal": [["assets/418881/01.jpg", 800, 1000], ["assets/418881/02.jpg", 800, 1000], ["assets/418881/03.jpg", 800, 1000], ["assets/418881/04.jpg", 588, 1000], ["assets/418881/05.jpg", 621, 1000], ["assets/418881/06.jpg", 800, 1000]]}, {"id": 385129, "name": "Race Discovery Upsell Experiment", "status": "CLOSED", "created": "2026-09-22", "completed": "2026-10-29", "pm": "Maria Reinosa", "requesters": ["Stephanie Dureau", "Sydney Crawford"], "strava_team": "Growth Marketing", "team_inferred": true, "summary": "Three upsell Dorados triggered by interaction with the Strava race discovery page (Runna Only, SuperSKU and Runna Winback) to drive Runna and SuperSKU trial starts.", "deliverables": ["3 Dorados", "Figma file, exports and L10 document"], "links": [{"label": "Kick-off recording", "url": "https://drive.google.com/file/d/1bBCnFEQlHI7vkI3HV4Wif7RLsuO-OtdN/view", "kind": "drive"}], "budget": {"usd_best": 1648, "usd_high": 1760, "usd_charged": 1760, "credits_best": 20.6, "credits_charged": 22.0, "hours_logged": 24.85}, "comps": [["Dorados Copy", 8, 8.8], ["Dorados Design", 4, 4.4]], "team": [{"n": "Amori Gerber", "r": "Designer", "h": 9.5}, {"n": "Danielle Houston", "r": "Copywriter", "h": 6}, {"n": "Drew Soglo", "r": "Creative", "h": 1.5}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 1.25}], "gal": [["assets/385129/01.jpg", 1000, 333], ["assets/385129/02.jpg", 1000, 333], ["assets/385129/03.jpg", 1000, 333]]}, {"id": 380568, "name": "Fall Marathon Season Social Assets", "status": "CLOSED", "created": "2026-09-19", "completed": "2026-11-03", "pm": "Maria Reinosa", "requesters": ["Brittany Hamilton", "Stephanie Dureau"], "strava_team": "Social", "team_inferred": true, "summary": "Static Instagram and TikTok posts that make marathons feel like a community event, including race recaps, spectator guides and product-education shareables.", "deliverables": ["15 Instagram posts per the brief", "Delivered posts: Berlin recap, Chicago spectator guide (with a strength version), shareables product education, Cmd+F, group chat (single post for IG, carousel for TikTok), taper posts, Jakarta recap and NYC spectator guide", "Static TikTok versions", "Figma file"], "links": [{"label": "EXT Figma (delivery)", "url": "https://www.figma.com/design/YofGWinEmE7xYCCkplnNp8/-EXT--Strava-380568-Fall-Marathon-Season-Social-Assets?node-id=22197-335&p=f&t=KuS5wdqhKEKaqKU3-0", "kind": "figma"}, {"label": "Creative brief", "url": "https://docs.google.com/document/d/170HAZ1MmenTv1a24-D613eGWFZn9KJ8b2TDzLyZvfLw/edit?tab=t.0", "kind": "other"}, {"label": "Kick-off recording", "url": "https://drive.google.com/file/d/19LXpqBi9UuPGQm5Zu8aDcfthNhUq9qs4/view", "kind": "drive"}, {"label": "Strava x Superside design Figma (reference)", "url": "https://www.figma.com/design/dI3SFGZHXXigWtht5KIUVv/%25E2%25AD%2590%25EF%25B8%258F-Strava-x-Superside?node-id=1067-2972&p=f&t=EE44wR1kvkxeGXgD-0", "kind": "figma"}, {"label": "Jakarta Kudos Collective imagery (customer-supplied)", "url": "https://drive.google.com/drive/folders/1zyeQKqIZHVd0IbIGePeZ-aH5VU1vnIr4", "kind": "drive"}], "budget": {"usd_best": 12722, "usd_high": 13706, "usd_charged": 12722, "credits_best": 159.025, "credits_charged": 159.03, "hours_logged": 131.2}, "comps": [["Copywriting Carousels", 49.21, 54.13], ["Design Carousels", 49.21, 54.13]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 35}, {"n": "Amori Gerber", "r": "Designer", "h": 28}, {"n": "Drew Soglo", "r": "Creative", "h": 15.7}, {"n": "Vinay Pittampally", "r": "Designer", "h": 10.5}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 6}], "fb": {"quote": "thanks to the team for the quick and great work on that one!", "who": "Brittany Hamilton", "date": "2026-10-15"}, "gal": [["assets/380568/01.jpg", 800, 1000], ["assets/380568/02.jpg", 800, 1000], ["assets/380568/03.jpg", 800, 1000], ["assets/380568/04.jpg", 800, 1000], ["assets/380568/05.jpg", 800, 1000], ["assets/380568/06.jpg", 800, 1000]]}, {"id": 348618, "name": "Strength Lifecycle", "status": "CLOSED", "created": "2026-08-28", "completed": "2026-09-29", "pm": "Maria Reinosa", "requesters": ["Stephanie Dureau", "Chiara Castagnini"], "strava_team": "Growth Marketing", "team_inferred": true, "summary": "Lifecycle touchpoints (Dorados and push notifications) spotlighting Strength updates for athletes who log strength workouts and for those who could start.", "deliverables": ["3 Dorados and 3 push notifications (6 assets)", "Figma file, exports and L10 document"], "links": [{"label": "Final delivery folder (Drive)", "url": "https://drive.google.com/drive/folders/1775NfjuXwuPNzGUpIrKaDb6EE9eqJ03T?usp=drive_link", "kind": "drive"}, {"label": "EXT Figma, Creative Delivery 3 (final)", "url": "https://www.figma.com/design/fViO5kXkt974nFBNrU1cOp/-EXT--Strava-348618-StrengthLifecycle?node-id=22126-266", "kind": "figma"}, {"label": "Design Figma (reference)", "url": "https://www.figma.com/design/lpYwJ9lSlpyHY47Y0b24fi/Superside---Strength-Lifecycle?node-id=28-48737", "kind": "figma"}, {"label": "Brief", "url": "https://docs.google.com/document/d/1Op-pl5GEvHafBZCJ94DYpwS2PWCW_ntw9fScMVGyYQE/edit?tab=t.0", "kind": "other"}, {"label": "Kick-off recording", "url": "https://drive.google.com/file/d/1ifLinCAcQDMb8mnSjZK9bget6ZQPc3jW/view", "kind": "drive"}], "budget": {"usd_best": 4262.6, "usd_high": 4595.6, "usd_charged": 4262.6, "credits_best": 53.2825, "credits_charged": 53.28, "hours_logged": 40.72}, "comps": [["Dorado + Push Design", 13.3, 14.63], ["Dorado + Push Copy", 19.95, 21.95]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 14}, {"n": "Amori Gerber", "r": "Designer", "h": 7.5}, {"n": "Vinay Pittampally", "r": "Designer", "h": 4}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 3.5}], "gal": [["assets/348618/01.jpg", 1000, 671], ["assets/348618/02.jpg", 1000, 671], ["assets/348618/03.jpg", 1000, 671], ["assets/348618/04.jpg", 400, 1000], ["assets/348618/05.jpg", 400, 1000], ["assets/348618/06.jpg", 400, 1000]]}, {"id": 347269, "name": "Product Education Social Carousels", "status": "CLOSED", "created": "2026-08-27", "completed": "2026-10-01", "pm": "Maria Reinosa", "requesters": ["Brittany Hamilton", "Stephanie Dureau", "Adrianne Offril", "Kacie Barton"], "strava_team": "Social", "team_inferred": true, "summary": "Five 4x5 Instagram feature-education carousels (7 hidden gems, Performance Predictions, Routes, Best Efforts and Training Zones) for existing Strava users.", "deliverables": ["5 Instagram carousels, about 34 frames, 4x5", "Figma file", "Exports for Best Efforts, Training Zones, Performance Predictions, Routes and Hidden Gems"], "links": [{"label": "EXT Figma (delivery)", "url": "https://www.figma.com/design/u6onESzVWBdPxdyTIpwKfC/-EXT--Strava-347269-Product-Education%E2%80%A8Social-Carousels?node-id=22001-8287&t=Erkxc66U9fvFq3eL-1", "kind": "figma"}, {"label": "Strava x Superside design Figma (reference)", "url": "https://www.figma.com/design/dI3SFGZHXXigWtht5KIUVv/Strava-x-Superside?node-id=444-114&p=f&t=4L8E9rNe6F7fLd7W-0", "kind": "figma"}, {"label": "Brief", "url": "https://docs.google.com/document/d/1-T7XPoq42R621vRO3f24wYtPAPvpgNuacAfs2JbAaj4/edit?tab=t.5asjwhf2uk5e", "kind": "other"}, {"label": "Kick-off recording", "url": "https://drive.google.com/file/d/1srR_UpIzDowhT2v5zdQugR6zSycCCs27/view", "kind": "drive"}], "budget": {"usd_best": 5112.2, "usd_high": 5498.2, "usd_charged": 5112.2, "credits_best": 63.9025, "credits_charged": 63.9, "hours_logged": 50.59}, "comps": [["Design for 6 carousel posts", 38.57, 42.43]], "team": [{"n": "Vinay Pittampally", "r": "Designer", "h": 20}, {"n": "Amori Gerber", "r": "Designer", "h": 10.9}, {"n": "Agustina Boer", "r": "Designer", "h": 4}], "gal": [["assets/347269/01.jpg", 800, 1000], ["assets/347269/02.jpg", 800, 1000], ["assets/347269/03.jpg", 800, 1000], ["assets/347269/04.jpg", 800, 1000], ["assets/347269/05.jpg", 800, 1000], ["assets/347269/06.jpg", 800, 1000]]}, {"id": 317561, "name": "RTUE - Email Activation Series", "status": "CLOSED", "created": "2026-08-03", "completed": "2026-08-26", "pm": "Maria Reinosa", "requesters": ["Stephanie Dureau", "Cade Peebles"], "strava_team": "Growth Marketing", "team_inferred": false, "summary": "Three activation emails for unactivated winbacks, driving first uploads and feature education with different messaging angles.", "deliverables": ["3 emails", "Figma file, final exports and L10 document"], "links": [{"label": "Kick-off recording", "url": "https://drive.google.com/file/d/1Ho-D5VejmB8DQ9muejGTTVLQYnEXEVUB/view", "kind": "drive"}, {"label": "Brief (Confluence)", "url": "https://strava.atlassian.net/wiki/spaces/GM/pages/4306141193/RTUE+-+Email+Activation+Series", "kind": "other"}], "budget": {"usd_best": 3769.6, "usd_high": 4001.6, "usd_charged": 3769.6, "credits_best": 47.12, "credits_charged": 47.12, "hours_logged": 36.24}, "comps": [["Emails Copy", 12.6, 13.86], ["Emails Design", 10.64, 11.7]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 10.5}, {"n": "Amori Gerber", "r": "Designer", "h": 6.94}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 2.5}], "fb": {"quote": "I'm happy with all the designs in D2 and the copy updates look great. Super excited about it", "who": "Cade Peebles", "date": "2026-08-21"}, "gal": [["assets/317561/01.jpg", 1000, 500], ["assets/317561/02.jpg", 1000, 434], ["assets/317561/03.jpg", 1000, 434], ["assets/317561/04.jpg", 1000, 452]]}, {"id": 314233, "name": "Runna Upsell Dorado - Joined a Strava Challenge", "status": "CLOSED", "created": "2026-07-31", "completed": "2026-08-27", "pm": "Maria Reinosa", "requesters": ["Stephanie Dureau", "Sydney Crawford"], "strava_team": "Growth Marketing", "team_inferred": true, "summary": "Two Dorados to drive Runna trial starts when an athlete completes a Strava challenge, one saying they joined a challenge and the other focusing on prep for a new goal.", "deliverables": ["2 Dorados", "Figma file, final exports and L10 document"], "links": [{"label": "Kick-off recording", "url": "https://drive.google.com/file/d/1i7QatPxNjlwYvUGGLTdbtePYoaAuFxCU/view", "kind": "drive"}], "budget": {"usd_best": 1895.2, "usd_high": 2025.2, "usd_charged": 1895.2, "credits_best": 23.69, "credits_charged": 23.69, "hours_logged": 19.29}, "comps": [["Copywriting Dorados", 8, 8.8], ["Dorados Design", 5, 5.5]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 6}, {"n": "Amori Gerber", "r": "Designer", "h": 3.1}, {"n": "Agustina Boer", "r": "Designer", "h": 2}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 0.75}], "gal": [["assets/314233/01.jpg", 1000, 333], ["assets/314233/02.jpg", 1000, 333]]}, {"id": 313149, "name": "SSKU Upsell vs Runna Upsell", "status": "CLOSED", "created": "2026-07-30", "completed": "2026-10-02", "pm": "Maria Reinosa", "requesters": ["Stephanie Dureau", "Sydney Crawford"], "strava_team": "Growth Marketing", "team_inferred": false, "summary": "A test to drive incremental SuperSKU free trial starts among Strava Free and Runna plus Strava trial-eligible users, using two copy and design options for one top-of-funnel Dorado.", "deliverables": ["1 top-of-funnel Dorado in 2 copy and design options, standard Dorado size, teal accents", "Figma file, exports and L10 document"], "links": [{"label": "Project folder (Drive)", "url": "https://drive.google.com/drive/folders/1sBObRgoRjslAXXIK-9lkBxgI9sVTxdig?usp=drive_link", "kind": "drive"}, {"label": "Briefing call recording", "url": "https://drive.google.com/file/d/15wbQjDtj0jwQCf4vFNlBtkdDrvsP0KXr/view?usp=sharing", "kind": "drive"}, {"label": "Brief (Confluence)", "url": "https://strava.atlassian.net/wiki/spaces/GM/pages/4353851435/Runna+Upsell+Dorado+vs+SuperSKU+Upsell+Dorado", "kind": "other"}], "budget": {"usd_best": 1219.2, "usd_high": 1419.2, "usd_charged": 1219.2, "credits_best": 15.24, "credits_charged": 15.24, "hours_logged": 13.24}, "comps": [["Copy", 4, 5], ["Design", 4, 5]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 4}, {"n": "Amori Gerber", "r": "Designer", "h": 3.5}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 0.5}, {"n": "Agustina Boer", "r": "Designer", "h": 0}], "gal": [["assets/313149/01.jpg", 1000, 333]]}, {"id": 313121, "name": "Logged a Race on Strava", "status": "CLOSED", "created": "2026-07-30", "completed": "2026-08-27", "pm": "Maria Reinosa", "requesters": ["Stephanie Dureau", "Sydney Crawford"], "strava_team": "Growth Marketing", "team_inferred": true, "summary": "Two plan-suggestion emails, sent when an athlete uploads a race, to drive Runna trial starts.", "deliverables": ["2 emails, each in desktop and mobile sizes", "Figma file, Google exports and L10 document"], "links": [{"label": "Kick-off recording", "url": "https://drive.google.com/file/d/1i7QatPxNjlwYvUGGLTdbtePYoaAuFxCU/view", "kind": "drive"}], "budget": {"usd_best": 4015.6, "usd_high": 4308.6, "usd_charged": 4015.6, "credits_best": 50.195, "credits_charged": 50.2, "hours_logged": 36.97}, "comps": [["Copy for Emails", 15.96, 17.56], ["Design for Emails", 13.3, 14.63]], "team": [{"n": "Amori Gerber", "r": "Designer", "h": 10.1}, {"n": "Danielle Houston", "r": "Copywriter", "h": 9.5}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 2.25}, {"n": "Agustina Boer", "r": "Designer", "h": 1.5}], "gal": [["assets/313121/01.jpg", 640, 768], ["assets/313121/02.jpg", 640, 670], ["assets/313121/03.jpg", 549, 251]]}, {"id": 311967, "name": "Month In Sport", "status": "CLOSED", "created": "2026-07-29", "completed": "2026-08-26", "pm": "Maria Reinosa", "requesters": ["Stephanie Dureau", "Kacie Barton", "Chiara Castagnini"], "strava_team": "Growth Marketing", "team_inferred": false, "summary": "Creative to launch an evergreen Month in Sport notification plus a few lifecycle experiments, building a monthly viewing and sharing habit among subscribers.", "deliverables": ["4 emails (2 evergreen plus 1 variant, 1 shareable-focus email for Brazil subscribers)", "4 Dorados (2 plus 1 variant, 1 personalised)", "Figma file and exports"], "links": [{"label": "EXT Figma (delivery)", "url": "https://www.figma.com/design/KArwrnN12SchQkEhj6NpY5/-EXT--Strava-311967---Month-In-Sport?node-id=22065-8920", "kind": "figma"}, {"label": "Creative brief", "url": "https://docs.google.com/document/d/1a34aQSOzOtWws2tBgjoDaE39UcFVMMqNlJ-C22fypjM/edit?tab=t.nahjthqutc55#heading=h.1aa7o774kzim", "kind": "other"}, {"label": "Kick-off recording", "url": "https://drive.google.com/file/d/1-WHyNMiT_h9OptdEVbS0wj9IJTbkffYd/view", "kind": "drive"}], "budget": {"usd_best": 7800.8, "usd_high": 8397.8, "usd_charged": 7800.8, "credits_best": 97.51, "credits_charged": 97.51, "hours_logged": 59.91}, "comps": [["Copywriting for Emails + Dorados", 38.4, 42.24], ["Design for Emails + Dorados", 21.28, 23.41]], "team": [{"n": "Amori Gerber", "r": "Designer", "h": 16}, {"n": "Danielle Houston", "r": "Copywriter", "h": 14}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 4.25}, {"n": "Agustina Boer", "r": "Designer", "h": 2.75}], "gal": [["assets/311967/01.jpg", 607, 1000], ["assets/311967/02.jpg", 519, 1000], ["assets/311967/03.jpg", 557, 1000], ["assets/311967/04.jpg", 520, 1000], ["assets/311967/05.jpg", 301, 1000], ["assets/311967/06.jpg", 1000, 652]]}, {"id": 309808, "name": "August Organic Social Carousels", "status": "CLOSED", "created": "2026-07-27", "completed": "2026-09-29", "pm": "Maria Reinosa", "requesters": ["Brittany Hamilton", "Stephanie Dureau"], "strava_team": "Social", "team_inferred": true, "summary": "Six Instagram carousels for August organic social, covering Spotted on Strava, Community Spotlight, hiking in Atlanta, Los Angeles and New York, the Sydney Marathon and a Sydney Marathon recap.", "deliverables": ["6 Instagram carousels, 4x5, about 34 frames", "Figma file", "Sydney Marathon and hiking carousel exports plus a local Figma file"], "links": [{"label": "Creative brief", "url": "https://docs.google.com/document/d/1mSvtRvCQRAawPP2R5epDtfAyQD5kEde4IjHCu9GpiBA/edit?tab=t.5asjwhf2uk5e", "kind": "other"}, {"label": "Kick-off recording", "url": "https://drive.google.com/file/d/13Ys36ekPWBA3Ulr1ks6_pnI5LQ9YCdte/view", "kind": "drive"}, {"label": "Strava x Superside design Figma (reference carousels)", "url": "https://www.figma.com/design/dI3SFGZHXXigWtht5KIUVv/Strava-x-Superside?node-id=194-475&t=GxQjNrnWgZainnUv-1", "kind": "figma"}, {"label": "Athlete highlights list (customer-supplied)", "url": "https://docs.google.com/document/d/195Ws2dQUUzZs3r41Y1bwBxySJ5RtnRGFPPqg-E8qbgk/edit?usp=sharing", "kind": "other"}], "budget": {"usd_best": 12960, "usd_high": 14016, "usd_charged": 12960, "credits_best": 162.0, "credits_charged": 162.0, "hours_logged": 106.35}, "comps": [["Copywriting for Carousels", 51.6, 56.76], ["Design for Carousels", 54, 59.4]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 40.5}, {"n": "Amori Gerber", "r": "Designer", "h": 28.1}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 5.75}, {"n": "Agustina Boer", "r": "Designer", "h": 2}], "fb": {"quote": "Thank you for sharing this, it's looking really great!", "who": "Brittany Hamilton", "date": "2026-09-08"}, "gal": [["assets/309808/01.jpg", 750, 1000], ["assets/309808/02.jpg", 750, 1000], ["assets/309808/03.jpg", 750, 1000], ["assets/309808/04.jpg", 750, 1000], ["assets/309808/05.jpg", 750, 1000], ["assets/309808/06.jpg", 750, 1000]]}, {"id": 309760, "name": "SSKU Winback Journey - Creative Update", "status": "CLOSED", "created": "2026-07-27", "completed": "2026-08-06", "pm": "Maria Reinosa", "requesters": ["Stephanie Dureau", "Sydney Crawford"], "strava_team": "Growth Marketing", "team_inferred": true, "summary": "A quick creative update to the SSKU Winback Journey email, swapping the coach image in the snippet for a different coach across the desktop and mobile versions.", "deliverables": ["Updated SSKU Winback Journey email, desktop version", "Updated SSKU Winback Journey email, mobile version", "Final exports"], "links": [{"label": "Runna Performance Marketing Creative Library (source of the new coach image, from brief)", "url": "https://www.figma.com/design/NcyvJtDtHC8deyAYZIO7vI/Runna-Performance-Marketing-Creative-Library?node-id=347-38859&p=f&t=TXMHQXb9JdVqi4IP-0", "kind": "figma"}], "budget": {"usd_best": 390.0, "usd_high": 401.0, "usd_charged": 390.0, "credits_best": 4.875, "credits_charged": 4.88, "hours_logged": 2.8}, "comps": [["Design edit and exports", 1.1, 1.21]], "team": [{"n": "Amori Gerber", "r": "Designer", "h": 1}], "gal": [["assets/309760/01.jpg", 1000, 500]]}, {"id": 302579, "name": "SSKU 30 Day Free Trial Comms", "status": "CLOSED", "created": "2026-07-20", "completed": "2026-11-25", "pm": "Maria Reinosa", "requesters": ["Stephanie Dureau", "Sydney Crawford"], "strava_team": "Growth Marketing", "team_inferred": false, "summary": "Eight contextually relevant Runna and Strava emails, copy and design, for new users during their SuperSKU 30-day free trial.", "deliverables": ["8 emails (copy and design)", "Figma working files", "Exported assets and localisation (L10) document"], "links": [{"label": "Final EXT Figma file, all final email creatives (shared at delivery)", "url": "https://www.figma.com/design/M9Ou6hxUrAIQkQ2CXYCpKY/-EXT--302579-ssku30dayfreetrialcomms-creativeresourcing?node-id=22348-4738&p=f&t=9LOpkY1FmMvFP7hL-0", "kind": "figma"}, {"label": "Deliverables folder as linked in the brief", "url": "https://drive.google.com/drive/folders/1qTleQdmkxR1SI8IbY6dszDyuMUkpNJUv", "kind": "drive"}], "budget": {"usd_best": 13758.0, "usd_high": 14849.0, "usd_charged": 13758.0, "credits_best": 171.975, "credits_charged": 171.98, "hours_logged": 93.2}, "comps": [["Copywriting - Emails (8)", 70.49, 77.54], ["Design - Emails (8)", 38.57, 42.43]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 32.25}, {"n": "Amori Gerber", "r": "Designer", "h": 21}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 6}, {"n": "Vinay Pittampally", "r": "Designer", "h": 2.5}, {"n": "Agustina Boer", "r": "Designer", "h": 0.5}], "gal": [["assets/302579/01.jpg", 408, 1000], ["assets/302579/02.jpg", 291, 1000], ["assets/302579/03.jpg", 274, 1000], ["assets/302579/04.jpg", 348, 1000], ["assets/302579/05.jpg", 341, 1000], ["assets/302579/06.jpg", 415, 1000]]}, {"id": 292674, "name": "Garmin \"Remind Me Later\" Retargeting (FTUE)", "status": "CLOSED", "created": "2026-07-10", "completed": "2026-08-28", "pm": "Maria Reinosa", "requesters": ["Jessica Wang", "Stephanie Dureau"], "strava_team": "Growth Marketing", "team_inferred": false, "summary": "A device-specific retargeting set (Dorado, push and email) for Garmin users who chose 'remind me later' during onboarding, aimed at improving new-user retention rate.", "deliverables": ["1 Dorado", "1 push notification", "1 email with 2 CTAs", "Google exports and L10 document"], "links": [{"label": "EXT Figma file (working and final creatives)", "url": "https://www.figma.com/design/dvP27lXcgO0la8CFmN769C/-EXT--Strava-292674---Garmin-%22Remind-Me-Later%22-Retargeting?node-id=11071-243&p=f&t=vj4024hqbNbClvma-0", "kind": "figma"}, {"label": "Kick-off call recording (brief)", "url": "https://drive.google.com/file/d/18WSLR_e4XpWoiKFgpMyVJgzuHLsXLiFJ/view", "kind": "drive"}], "budget": {"usd_best": 3079.4, "usd_high": 3305.4, "usd_charged": 3079.4, "credits_best": 38.4925, "credits_charged": 38.49, "hours_logged": 26.54}, "comps": [["Design portion", 9.31, 10.24], ["Copywriting", 13.3, 14.63]], "team": [{"n": "Claire Sebastiao", "r": "Copywriter", "h": 8}, {"n": "Vinay Pittampally", "r": "Designer", "h": 6}, {"n": "Amori Gerber", "r": "Designer", "h": 2.31}], "gal": [["assets/292674/01.jpg", 368, 1000], ["assets/292674/02.jpg", 201, 1000], ["assets/292674/03.jpg", 1000, 677], ["assets/292674/04.jpg", 1000, 275]]}, {"id": 279324, "name": "SSKU Winback Journey", "status": "CLOSED", "created": "2026-06-26", "completed": "2026-07-15", "pm": "Maria Reinosa", "requesters": ["Sydney Crawford", "Stephanie Dureau"], "strava_team": "Growth Marketing", "team_inferred": false, "summary": "A dedicated four-email win-back journey for lapsed SuperSKU subscribers, reminding them of the Strava and Runna bundle and ending with a discount offer.", "deliverables": ["4 emails (copy and design), desktop and mobile versions", "Final local Figma", "Google exports", "L10 document"], "links": [{"label": "Kick-off call recording (brief)", "url": "https://drive.google.com/file/d/1bmsEN-sNjhld9mT1CPztLknur1Of7zCG/view", "kind": "drive"}], "budget": {"usd_best": 8117.6, "usd_high": 8724.6, "usd_charged": 8117.6, "credits_best": 101.47, "credits_charged": 101.47, "hours_logged": 76.29}, "comps": [["Emails Design", 31.92, 35.11], ["Copywriting for Emails", 28.8, 31.68]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 16.5}, {"n": "Vinay Pittampally", "r": "Designer", "h": 14}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 12.3}, {"n": "Amori Gerber", "r": "Designer", "h": 7.92}], "gal": [["assets/279324/01.jpg", 1000, 459], ["assets/279324/02.jpg", 1000, 500], ["assets/279324/03.jpg", 640, 742], ["assets/279324/04.jpg", 640, 742], ["assets/279324/05.jpg", 640, 744]]}, {"id": 269357, "name": "What's New May Carousel", "status": "CLOSED", "created": "2026-06-15", "completed": "2026-07-23", "pm": "Maria Reinosa", "requesters": ["Brittany Hamilton", "Stephanie Dureau"], "strava_team": "Social", "team_inferred": false, "summary": "A standalone organic social carousel for the May What's New recap, focused on Strava's Strength and Physical Therapy feature updates.", "deliverables": ["1 carousel, 1080 x 1350 px (4:5), JPG", "Figma working file"], "links": [{"label": "EXT Figma file (client review and working file)", "url": "https://www.figma.com/design/mvARBBjBfHO2le0DIu2Vr3?node-id=2-38", "kind": "figma"}, {"label": "Design direction page, Strava x Superside Figma", "url": "https://www.figma.com/design/dI3SFGZHXXigWtht5KIUVv/Strava-x-Superside?node-id=1-3516&t=NzxgUhegyQrYz1TW-1", "kind": "figma"}, {"label": "Club post copy doc (reference)", "url": "https://docs.google.com/document/d/1ZIFOrgdHOl3iRg1gtqvGV670rKrohfKDUXN54Mo-xSQ/edit?usp=sharing", "kind": "other"}], "budget": {"usd_best": 1764.8, "usd_high": 1884.8, "usd_charged": 1884.8, "credits_best": 22.06, "credits_charged": 23.56, "hours_logged": 21.65}, "comps": [["Copy Carousel", 6, 6.6], ["Design Carousel", 6, 6.6]], "team": [{"n": "Vinay Pittampally", "r": "Designer", "h": 4.5}, {"n": "Danielle Houston", "r": "Copywriter", "h": 4}, {"n": "Amori Gerber", "r": "Designer", "h": 2.5}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 1}], "gal": [["assets/269357/01.jpg", 800, 1000], ["assets/269357/02.jpg", 800, 1000], ["assets/269357/03.jpg", 800, 1000], ["assets/269357/04.jpg", 800, 1000], ["assets/269357/05.jpg", 800, 1000], ["assets/269357/06.jpg", 800, 1000]]}, {"id": 269356, "name": "Spotted on Strava May Carousel", "status": "CLOSED", "created": "2026-06-15", "completed": "2026-06-24", "pm": "Maria Reinosa", "requesters": ["Brittany Hamilton", "Stephanie Dureau"], "strava_team": "Social", "team_inferred": false, "summary": "Design-only May edition of the Spotted on Strava carousel, built from Strava's template and copy using featured athletes' own activity photos.", "deliverables": ["1 carousel, 8 frames, 1080 x 1350 px (4:5), JPG", "Final Figma file and exports"], "links": [{"label": "Strava x Superside Figma with past examples, template and May copy (brief)", "url": "https://www.figma.com/design/dI3SFGZHXXigWtht5KIUVv/Strava-x-Superside?node-id=1-2176&t=mgJ6TpTkUhuLiZ0R-1", "kind": "figma"}, {"label": "Featured activities sheet (brief)", "url": "https://docs.google.com/spreadsheets/d/1LO9Gdh4E963FaLj4Q4fc6nMmosnqWLHbXPxSDCVUtGg/edit?usp=sharing", "kind": "other"}, {"label": "Drive folder as linked in the brief", "url": "https://drive.google.com/drive/folders/1BYOIsqV9pnIp4-9Xmzt19XbeLuVVnfpW", "kind": "drive"}], "budget": {"usd_best": 1230.4, "usd_high": 1307.2, "usd_charged": 1307.2, "credits_best": 15.38, "credits_charged": 16.34, "hours_logged": 17.1}, "comps": [["Design Carousel", 9.6, 10.56]], "team": [{"n": "Amori Gerber", "r": "Designer", "h": 8.6}], "gal": [["assets/269356/01.jpg", 800, 1000], ["assets/269356/02.jpg", 800, 1000], ["assets/269356/03.jpg", 800, 1000], ["assets/269356/04.jpg", 800, 1000], ["assets/269356/05.jpg", 800, 1000], ["assets/269356/06.jpg", 800, 1000]]}, {"id": 265850, "name": "Reactive World Cup Instagram Carousels", "status": "CLOSED", "created": "2026-06-11", "completed": "2026-06-24", "pm": "Maria Reinosa", "requesters": ["Brittany Hamilton", "Stephanie Dureau"], "strava_team": "Social", "team_inferred": false, "summary": "Two reactive Instagram carousel concepts, copy and design, tied to the World Cup conversation, with Strava's team steering weekly themes.", "deliverables": ["2 carousel concepts of 2-3 frames each, 1080 x 1350 px (4:5), JPG", "Google export and local Figma"], "links": [{"label": "Briefing doc (brief)", "url": "https://docs.google.com/document/d/1ImQ7bl7L9DLsVQCzQ7rD40jl9Jfl1lpAH1iRGydU8Lo/edit?tab=t.0", "kind": "other"}, {"label": "Drive folder as linked in the brief", "url": "https://drive.google.com/drive/folders/1GAs4qdq0FCtw53HP14C0vsYYWDdAW-jF", "kind": "drive"}], "budget": {"usd_best": 1940.8, "usd_high": 2360.8, "usd_charged": 1940.8, "credits_best": 24.26, "credits_charged": 24.26, "hours_logged": 16.81}, "comps": [["Design", 8, 10.4], ["Copy", 6, 7.8]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 3.5}, {"n": "Manuel Ruiz", "r": "Designer", "h": 3.06}, {"n": "Amori Gerber", "r": "Designer", "h": 2.5}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 0.75}], "gal": [["assets/265850/01.jpg", 800, 1000]]}, {"id": 265815, "name": "Knicks Merch Discount Carousel", "status": "CLOSED", "created": "2026-06-11", "completed": "2026-06-18", "pm": "Maria Reinosa", "requesters": ["Brittany Hamilton", "Stephanie Dureau"], "strava_team": "Social", "team_inferred": false, "summary": "A fast-turnaround Instagram post celebrating the Knicks' NBA Finals run with a Strava Shop discount code, simplified after feedback to a single lo-fi orange frame.", "deliverables": ["1 Instagram post, single frame, 4:5", "Exports and Figma EXT file (initial 3-frame carousel option also explored)"], "links": [{"label": "EXT Figma file", "url": "https://www.figma.com/design/LpH5a3rDCFYd1dzu4XOlXW/-EXT--265815_Strava_KnicksMerchDiscountCarousel_Superside?node-id=2-38&p=f&t=Tgiqswvb5tZdXx0v-0", "kind": "figma"}, {"label": "Exports folder (Google Drive)", "url": "https://drive.google.com/drive/folders/1x1oj_tJ11QusyjLUu0kCekoeb9ePou5z", "kind": "drive"}, {"label": "Option 2 export selected by Strava", "url": "https://drive.google.com/file/d/1AyKdSF5mHQw-OunKs2nBe7Yqn0Fo2SpR/view", "kind": "drive"}, {"label": "Client brief doc", "url": "https://docs.google.com/document/d/1S8kH49TfT8xbRij1-QlsJun7vXJHIE9oDNlTUnYU9xU/edit?tab=t.0", "kind": "other"}], "budget": {"usd_best": 1910.4, "usd_high": 2030.4, "usd_charged": 2030.4, "credits_best": 23.88, "credits_charged": 25.38, "hours_logged": 19.6}, "comps": [["Instagram Carousel", 6, 6.6], ["Insta Post Copy", 4, 4.4]], "team": [{"n": "Maria Caetano", "r": "Designer", "h": 6}, {"n": "Agustina Boer", "r": "Designer", "h": 3}, {"n": "Danielle Houston", "r": "Copywriter", "h": 2.5}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 1}], "gal": [["assets/265815/01.jpg", 800, 1000], ["assets/265815/02.jpg", 800, 1000], ["assets/265815/03.jpg", 800, 1000], ["assets/265815/04.jpg", 800, 1000], ["assets/265815/05.jpg", 800, 1000], ["assets/265815/06.jpg", 800, 1000]]}, {"id": 264910, "name": "10th Run - Upsell Dorado", "status": "CLOSED", "created": "2026-06-10", "completed": "2026-07-13", "pm": "Maria Reinosa", "requesters": ["Sydney Crawford", "Stephanie Dureau"], "strava_team": "Growth Marketing", "team_inferred": false, "summary": "Two top-of-funnel Dorado upsell concepts promoting the Runna two-week free trial to athletes who have just uploaded their 10th run, one milestone-led and one evergreen habit-building.", "deliverables": ["2 static Dorado concepts (copy and design)", "Final files, Google exports and L10 document"], "links": [{"label": "Runna Upsell Dorado after 10th run, Strava brief (Confluence)", "url": "https://strava.atlassian.net/wiki/spaces/GM/pages/4140957735/Runna+Upsell+Dorado+-+After+10th+Run", "kind": "other"}], "budget": {"usd_best": 1504.0, "usd_high": 1604.0, "usd_charged": 1604.0, "credits_best": 18.8, "credits_charged": 20.05, "hours_logged": 17.7}, "comps": [["Design Dorados", 4, 4.4], ["Copy Dorados", 6, 6.6]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 4}, {"n": "Amori Gerber", "r": "Designer", "h": 3.2}, {"n": "Agustina Boer", "r": "Designer", "h": 1.75}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 1.25}, {"n": "Maria Caetano", "r": "Designer", "h": 1}], "gal": [["assets/264910/01.jpg", 1000, 333], ["assets/264910/02.jpg", 1000, 333]]}, {"id": 264902, "name": "First Run Back in 30 Days", "status": "CLOSED", "created": "2026-06-10", "completed": "2026-12-01", "pm": "Maria Reinosa", "requesters": ["Sydney Crawford", "Stephanie Dureau"], "strava_team": "Growth Marketing", "team_inferred": false, "summary": "A top-of-funnel Dorado upsell for the Runna two-week free trial, shown to athletes logging their first run after a break of 30 days or more.", "deliverables": ["1 static Dorado concept (copy and design); two Dorado options were exported", "Google exports with local Figma"], "links": [], "budget": {"usd_best": 972.0, "usd_high": 1034.0, "usd_charged": 1034.4, "credits_best": 12.15, "credits_charged": 12.93, "hours_logged": 17.05}, "comps": [["Design Dorado", 4, 4.4], ["Copy Dorado", 3, 3.3]], "team": [{"n": "Amori Gerber", "r": "Designer", "h": 3.5}, {"n": "Maria Caetano", "r": "Designer", "h": 2}, {"n": "Danielle Houston", "r": "Copywriter", "h": 2}, {"n": "Agustina Boer", "r": "Designer", "h": 1.75}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 1.25}], "gal": [["assets/264902/01.jpg", 1000, 333], ["assets/264902/02.jpg", 1000, 333]]}, {"id": 264002, "name": "Events Tab & Race Discovery - App Store Event Card", "status": "CLOSED", "created": "2026-06-09", "completed": "2026-07-22", "pm": "Maria Reinosa", "requesters": ["Elana Kalish", "Stephanie Dureau"], "strava_team": null, "team_inferred": false, "summary": "A single App Store In-App Event hero visual, with the Strava app UI as hero, promoting the new Events Tab and Race Discovery feature, adapted to two Apple formats.", "deliverables": ["Apple App Store Event Card, 3840 x 2160 px (16:9), JPG or PNG", "Apple Event Details Page, 2160 x 3840 px (9:16), JPG or PNG"], "links": [{"label": "Race Discovery source Figma file (Strava)", "url": "https://www.figma.com/design/Ka4eL1BGGaWpyvNoqcy51G/%F0%9F%8F%8E%EF%B8%8F-Race-Discovery?node-id=4664-53671", "kind": "figma"}, {"label": "Google exports folder (brief)", "url": "https://drive.google.com/drive/folders/1uPm55RIqwJDiqIaIyqBZGZNIMcOQFBWf", "kind": "drive"}, {"label": "Client brief doc", "url": "https://docs.google.com/document/d/1Je6k4zxy_vzbzztISnRjvbadz0ET83NHlBdhNDLIaqU/edit?tab=t.ti1xzw1w8sws#heading=h.7i1u5lydv4tl", "kind": "other"}], "budget": {"usd_best": 1243.2, "usd_high": 1323.2, "usd_charged": 1243.2, "credits_best": 15.54, "credits_charged": 15.54, "hours_logged": 13.5}, "comps": [["Design", 8, 8.8]], "team": [{"n": "Amori Gerber", "r": "Designer", "h": 8}], "gal": [["assets/264002/01.jpg", 1000, 562], ["assets/264002/02.jpg", 1000, 562], ["assets/264002/03.jpg", 393, 852], ["assets/264002/04.jpg", 393, 852], ["assets/264002/05.jpg", 294, 1000], ["assets/264002/06.jpg", 393, 852]]}, {"id": 256899, "name": "June Organic Social Carousels", "status": "CLOSED", "created": "2026-06-01", "completed": "2026-08-03", "pm": "Maria Reinosa", "requesters": ["Brittany Hamilton", "Stephanie Dureau"], "strava_team": "Social", "team_inferred": false, "summary": "A reusable system of five organic social carousel templates for Strava's summer feeds, plus 14 weekly carousel executions across the season.", "deliverables": ["5 carousel system templates (Hiking community spotlight, Editorial list, Quote, Tag-yourself, Data confession)", "14 carousel executions, 4:5", "Exports and final working Figma"], "links": [{"label": "Strava x Superside Figma (organic social working file, cover treatment page)", "url": "https://www.figma.com/design/dI3SFGZHXXigWtht5KIUVv/Strava-x-Superside?node-id=226-688&t=VbhvyVETB5t2ZEyx-1", "kind": "figma"}, {"label": "Creative brief doc", "url": "https://docs.google.com/document/d/1uAtJdF4hAkyOTmE3QrHTvDQeRiF53jep0wt-n0vBFdA/edit?tab=t.0", "kind": "other"}], "budget": {"usd_best": 10898.4, "usd_high": 11738.4, "usd_charged": 11598.4, "credits_best": 136.23, "credits_charged": 144.98, "hours_logged": 122.23}, "comps": [["Design Templates", 42, 46.2], ["Copy Templates", 42, 46.2]], "team": [{"n": "Vinay Pittampally", "r": "Designer", "h": 31.5}, {"n": "Danielle Houston", "r": "Copywriter", "h": 30}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 15}, {"n": "Amori Gerber", "r": "Designer", "h": 14.5}, {"n": "Maria Caetano", "r": "Designer", "h": 0}], "gal": [["assets/256899/01.jpg", 800, 1000], ["assets/256899/02.jpg", 800, 1000], ["assets/256899/03.jpg", 800, 1000], ["assets/256899/04.jpg", 800, 1000], ["assets/256899/05.jpg", 800, 1000], ["assets/256899/06.jpg", 800, 1000]]}, {"id": 246707, "name": "SuperSKU Upsell Content Block", "status": "CLOSED", "created": "2026-05-20", "completed": "2026-06-17", "pm": "Maria Reinosa", "requesters": ["Sydney Crawford", "Stephanie Dureau"], "strava_team": "Growth Marketing", "team_inferred": false, "summary": "Three redesigned Strava email content blocks testing a stronger Runna SuperSKU upsell, positioning Strava as training partner and Runna as personalised coach.", "deliverables": ["3 email content blocks, standard email specs", "Final local Figma and Google exports"], "links": [{"label": "Kick-off call recording (brief)", "url": "https://drive.google.com/file/d/1MzH_tqT6o7yHCVDCtlQBNpr7zbWl2NHe/view", "kind": "drive"}], "budget": {"usd_best": 6138.8, "usd_high": 6593.8, "usd_charged": 6138.8, "credits_best": 76.735, "credits_charged": 76.74, "hours_logged": 41.55}, "comps": [["Copy for Emails", 21.6, 23.76], ["Design for Emails", 23.94, 26.33]], "team": [{"n": "Amori Gerber", "r": "Designer", "h": 8}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 6.25}, {"n": "Vinay Pittampally", "r": "Designer", "h": 5}, {"n": "Danielle Houston", "r": "Copywriter", "h": 3}], "gal": [["assets/246707/01.jpg", 614, 1000], ["assets/246707/02.jpg", 614, 1000], ["assets/246707/03.jpg", 640, 770], ["assets/246707/04.jpg", 640, 842], ["assets/246707/05.jpg", 640, 910]]}, {"id": 246705, "name": "Runna Upsell Dorado", "status": "CLOSED", "created": "2026-05-20", "completed": "2026-06-09", "pm": "Maria Reinosa", "requesters": ["Sydney Crawford", "Casey Temanson", "Stephanie Dureau"], "strava_team": "Growth Marketing", "team_inferred": false, "summary": "Five top-of-funnel Dorado upsells making the Strava and Runna pairing feel more contextual and personal, built around the two-week Runna free trial.", "deliverables": ["5 TOF Dorados, standard Dorado specs", "Final local Figma and Google exports"], "links": [{"label": "Kick-off call recording (brief)", "url": "https://drive.google.com/file/d/1MzH_tqT6o7yHCVDCtlQBNpr7zbWl2NHe/view", "kind": "drive"}], "budget": {"usd_best": 3714.2, "usd_high": 3984.2, "usd_charged": 2108.0, "credits_best": 46.4275, "credits_charged": 26.35, "hours_logged": 23.6}, "comps": [["Copy Dorados", 19.95, 21.95], ["Design Dorados", 7, 7.7]], "team": [{"n": "Amori Gerber", "r": "Designer", "h": 5}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 4}, {"n": "Danielle Houston", "r": "Copywriter", "h": 2}, {"n": "Agustina Boer", "r": "Designer", "h": 0}], "gal": [["assets/246705/01.jpg", 1000, 331], ["assets/246705/02.jpg", 1000, 331], ["assets/246705/03.jpg", 1000, 331], ["assets/246705/04.jpg", 1000, 331], ["assets/246705/05.jpg", 1000, 331]]}, {"id": 246704, "name": "Summer Campaign Paid Media Assets & Refresh", "status": "CLOSED", "created": "2026-05-20", "completed": "2026-07-08", "pm": "Maria Reinosa", "requesters": ["Brittany Hamilton", "Stephanie Dureau"], "strava_team": "Paid Media", "team_inferred": false, "summary": "A Summer 2026 paid media refresh of two concepts showing Strava as the home for every kind of movement, aimed at Gen Z and Millennials, delivered as statics plus short-form video.", "deliverables": ["2 campaign concepts", "34 static deliverables (16 key assets, 18 resizes)", "54 motion deliverables, 6s and 15s, in 1x1 and 9x16 (including end-card variants and voice-over)", "Working files zip"], "links": [{"label": "Updated brief doc", "url": "https://docs.google.com/document/d/1F6_4irwuP70TCZGDEgBic789tD0PQZP0iqRgtldpdks/edit?tab=t.rvlhzi4rui7i", "kind": "other"}, {"label": "List of deliverables sheet", "url": "https://docs.google.com/spreadsheets/d/10VFCh7IZYh4VHya-FGRTDgQryozzFJWWdwPxsd_WSyo/edit?gid=848946863#gid=848946863", "kind": "other"}], "budget": {"usd_best": 30386.0, "usd_high": 33020.6, "usd_charged": 32535.41, "credits_best": 379.825, "credits_charged": 406.69, "hours_logged": 350.06}, "comps": [["Concepts", 74.48, 81.93], ["Key arts: static sport thumbnails", 20.62, 22.68], ["Resizes: static sports thumbnails", 5.1, 5.61], ["Key arts: static hook, running & strength", 8.25, 9.08], ["Resizes: static hook", 3, 3.3], ["Key arts: static carousels", 12.6, 13.86], ["Design for motion", 43.09, 47.4], ["Resizes, cutdowns and variations", 34.56, 38.02], ["Motion graphics", 40.8, 44.5], ["Sound design and mix", 6.5, 7], ["Copywriting for static", 26.6, 29.26]], "team": [{"n": "Irving Calderon", "r": "Creative", "h": 70}, {"n": "Agustina Boer", "r": "Designer", "h": 55.25}, {"n": "Lizeth Cruz", "r": "Creative", "h": 42}, {"n": "Danielle Houston", "r": "Copywriter", "h": 34.75}, {"n": "Maria Prados", "r": "Creative", "h": 31}, {"n": "Margot Dumon", "r": "Creative", "h": 19.19}, {"n": "Carla Bekker", "r": "Designer", "h": 17}, {"n": "Amori Gerber", "r": "Designer", "h": 13.27}, {"n": "Rafael Augusto", "r": "Designer", "h": 0}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 0}], "fb": {"quote": "Thanks so much for all your work on this project and for helping us get over the finish line!", "who": "Brittany Hamilton", "date": "2026-06-24"}, "gal": [["assets/246704/01.jpg", 562, 1000], ["assets/246704/02.jpg", 1000, 563], ["assets/246704/03.jpg", 1000, 1000], ["assets/246704/04.jpg", 1000, 563], ["assets/246704/05.jpg", 1000, 1000]]}, {"id": 245796, "name": "Web Reg App Download Nudge - Part 2", "status": "CLOSED", "created": "2026-05-19", "completed": "2026-05-20", "pm": "Maria Reinosa", "requesters": ["Jessica Wang", "Stephanie Dureau"], "strava_team": "Growth Marketing", "team_inferred": false, "summary": "A redesign of the Web Registration App Download Nudge email template to bring an outdated layout in line with current Strava email templates and brand guidelines, keeping the existing imagery.", "deliverables": ["1 redesigned email template (desktop; mobile unchanged per client query)", "Updated EXT Figma, final Figma added to exports, Google exports"], "links": [{"label": "Original EXT Figma file being redesigned (project 222964, from brief)", "url": "https://www.figma.com/design/1Ev1MA14J7dymK02bpjAox/-EXT--Strava-222964-Web-Reg-App-Download-Nudge-New-Reg?node-id=22054-4974&p=f&t=Rcth51zwoRH1E7yo-0", "kind": "figma"}, {"label": "Google Drive exports folder", "url": "https://drive.google.com/drive/u/0/folders/1vwgkojBrUXIqRK5pzywzP54GxR01k_Pw", "kind": "drive"}], "budget": {"usd_best": 696.8, "usd_high": 732.8, "usd_charged": 496.8, "credits_best": 8.71, "credits_charged": 6.21, "hours_logged": 6.21}, "comps": [["Edits on email", 4.5, 4.95]], "team": [{"n": "Amori Gerber", "r": "Designer", "h": 2}], "gal": [["assets/245796/01.jpg", 289, 1000]]}, {"id": 241657, "name": "Feature-Specific Lifecycle Upsell System", "status": "CLOSED", "created": "2026-05-14", "completed": "2026-06-10", "pm": "Maria Reinosa", "requesters": ["Casey Temanson", "Stephanie Dureau"], "strava_team": "Growth Marketing", "team_inferred": false, "summary": "A scalable, trigger-based lifecycle upsell system of mobile Dorados promoting Strava subscription features to high-intent users, each pairing a personalised data hook with the upsell message.", "deliverables": ["6 TOF mobile Dorados, each in trial-eligible and trial-ineligible copy (12 mobile Dorados in total)", "Final EXT Figma, L10 document and Google exports"], "links": [{"label": "Kick-off call recording (brief)", "url": "https://drive.google.com/file/d/1dHH6MEBCPwImDg1tLaK15DY5Bx5fA_AS/view", "kind": "drive"}], "budget": {"usd_best": 4986.0, "usd_high": 5607.2, "usd_charged": 4540.0, "credits_best": 62.325, "credits_charged": 56.75, "hours_logged": 52.0}, "comps": [["Dorados Design", 14.4, 15.84], ["Dorados Copy", 23.94, 29]], "team": [{"n": "Amori Gerber", "r": "Designer", "h": 15}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 14}, {"n": "Danielle Houston", "r": "Copywriter", "h": 5}, {"n": "Agustina Boer", "r": "Designer", "h": 0}], "gal": [["assets/241657/01.jpg", 1000, 331], ["assets/241657/02.jpg", 1000, 331], ["assets/241657/03.jpg", 1000, 331], ["assets/241657/04.jpg", 1000, 331], ["assets/241657/05.jpg", 1000, 331], ["assets/241657/06.jpg", 1000, 331]]}, {"id": 236616, "name": "Dormant Account Handling", "status": "CLOSED", "created": "2026-05-08", "completed": "2026-06-17", "pm": "Maria Reinosa", "requesters": ["Lily Janson", "Stephanie Dureau"], "strava_team": "Retention", "team_inferred": false, "summary": "Three transactional emails warning long-inactive users that their account will be deleted, as part of a legal and privacy compliance programme.", "deliverables": ["3 transactional emails (deletion notice control, personalised deletion notice with data export link, follow-up/final notice), each with alternative subject line and preheader", "Figma EXT file and exports", "L10 document"], "links": [{"label": "Slack thread (brief)", "url": "https://konsus.slack.com/archives/C059X4K8FU7/p1778237259662979", "kind": "other"}, {"label": "Kick-off recording (brief, not a delivery)", "url": "https://drive.google.com/file/d/138OlzWCQJdqwxnrTIwTHctWRnPEzEcwE/view", "kind": "drive"}], "budget": {"usd_best": 3642.0, "usd_high": 3913.0, "usd_charged": 3642.0, "credits_best": 45.525, "credits_charged": 45.53, "hours_logged": 28.35}, "comps": [["Copy for Emails", 23.94, 26.33], ["Structure for Emails", 4, 4.4]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 10}, {"n": "Amori Gerber", "r": "Designer", "h": 3.5}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 3.25}, {"n": "Jess Uhren", "r": "Designer", "h": 0}], "gal": []}, {"id": 229842, "name": "Strength Training CPP Asset Build", "status": "CLOSED", "created": "2026-04-29", "completed": "2026-05-28", "pm": "Maria Reinosa", "requesters": ["Brian Tom", "Stephanie Dureau"], "strava_team": null, "team_inferred": false, "summary": "App Store Custom Product Page screenshots promoting the new Strength Training feature to gym and strength athletes.", "deliverables": ["6 screenshot layouts (Connect with your Devices, The Hero, Volume Tracker, Exercise Library, Kudos + Crew, PR Celebration)", "2 sizes: 1284x2778 px (iPhone 6.5 inch) and 1242x2208 px (iPhone 5.5 inch)", "JPEG exports, 144 DPI, quality 90-95", "Figma working file"], "links": [{"label": "Slack thread (brief)", "url": "https://konsus.slack.com/archives/C059X4K8FU7/p1777652884183829", "kind": "other"}, {"label": "Kick-off recording (brief, not a delivery)", "url": "https://drive.google.com/file/d/11NlVoZKENEgsQlwkvpr0HflJg-daPBXf/view", "kind": "drive"}], "budget": {"usd_best": 5402.8, "usd_high": 5802.8, "usd_charged": 3362.0, "credits_best": 67.535, "credits_charged": 42.025, "hours_logged": 36.9}, "comps": [["Design portion", 19.95, 21.95], ["Copy portion", 19.95, 21.95]], "team": [{"n": "Amori Gerber", "r": "Designer", "h": 8}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 6.5}, {"n": "Tomas Castiglioni", "r": "Designer", "h": 5}, {"n": "Danielle Houston", "r": "Copywriter", "h": 1}, {"n": "Jess Uhren", "r": "Designer", "h": 0}], "gal": [["assets/229842/01.jpg", 462, 1000], ["assets/229842/02.jpg", 462, 1000], ["assets/229842/03.jpg", 462, 1000], ["assets/229842/04.jpg", 462, 1000], ["assets/229842/05.jpg", 462, 1000]]}, {"id": 229819, "name": "Promo Playbook - Tactics + Creative Asset Bank", "status": "CLOSED", "created": "2026-04-29", "completed": "2026-06-18", "pm": "Maria Reinosa", "requesters": ["Lily Janson", "Stephanie Dureau", "Jess Schiazza", "Jeanne Mack"], "strava_team": "Retention", "team_inferred": false, "summary": "A bank of two distinct 25%-off promotion campaigns across email, in-app and push channels, ready for fast launch.", "deliverables": ["16 unique assets per campaign, 32 in total across 2 campaigns", "4 email templates (2 per phase), each with 4x subject line and preheader", "Dorado placements: Top of Feed, Top of Tab (Progress), Overlay, Web (2 each)", "Push and pull notifications (2 each)", "Figma working files, exports and L10"], "links": [{"label": "Slack thread (brief)", "url": "https://konsus.slack.com/archives/C059X4K8FU7/p1777471644852849", "kind": "other"}, {"label": "Kick-off recording (brief, not a delivery)", "url": "https://drive.google.com/file/d/1qpnAXfKBSEqqC2I5uvfLTbgiYl7Aum1n/view", "kind": "drive"}], "budget": {"usd_best": 13125.6, "usd_high": 14116.6, "usd_charged": 13125.6, "credits_best": 164.07, "credits_charged": 164.07, "hours_logged": 108.65}, "comps": [["Design assets", 31.92, 35.11], ["Copywriting on all assets", 67.2, 73.92]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 38.5}, {"n": "Amori Gerber", "r": "Designer", "h": 24}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 11.75}, {"n": "Jess Uhren", "r": "Designer", "h": 0}], "gal": [["assets/229819/01.jpg", 1000, 500], ["assets/229819/02.jpg", 1000, 500], ["assets/229819/03.jpg", 562, 1000], ["assets/229819/04.jpg", 1000, 333], ["assets/229819/05.jpg", 1000, 333], ["assets/229819/06.jpg", 1000, 250]]}, {"id": 223739, "name": "Runna Creative", "status": "CLOSED", "created": "2026-04-21", "completed": "2026-05-07", "pm": "Maria Reinosa", "requesters": ["Casey Temanson", "Stephanie Dureau"], "strava_team": "Runna", "team_inferred": false, "summary": "A triggered top-of-funnel Dorado promoting a two-week Runna free trial to users who set a run goal in Strava.", "deliverables": ["2 copy options and 2 Dorado design options at standard Dorado size", "Figma working file, exported assets and L10 doc", "Image exports named Project-UnitType-SubType-Asset-CountryCode"], "links": [{"label": "Briefing call recording (brief)", "url": "https://drive.google.com/file/d/1rlLhjq1x-EQtBCr3O1pMlWVDHsaASgUO/view?usp=sharing", "kind": "drive"}, {"label": "Previous Runna Dorado Figma (inspiration)", "url": "https://www.figma.com/design/OuGOAhccvFuxjwu6Hp1KVZ/Strava-x-Runna-Super-SKU?node-id=1-64&p=f&t=d4RhOF2S14oH2HSX-0", "kind": "figma"}, {"label": "Sub Rebrand Master Figma (inspiration)", "url": "https://www.figma.com/design/YXIBnWbN6ICJVayWMeNGYK/Sub-Rebrand-Master-File?node-id=9581-20143&p=f&t=ZAfqEIPx8fUHGfdp-0", "kind": "figma"}], "budget": {"usd_best": 2014.6, "usd_high": 2442.6, "usd_charged": 2014.6, "credits_best": 25.1825, "credits_charged": 25.1825, "hours_logged": 21.62}, "comps": [["Copy", 6, 7.8], ["Design", 8.25, 10.73]], "team": [{"n": "Amori Gerber", "r": "Designer", "h": 8.25}, {"n": "Danielle Houston", "r": "Copywriter", "h": 6}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 0}], "gal": [["assets/223739/01.jpg", 1000, 333], ["assets/223739/02.jpg", 1000, 333]]}, {"id": 223704, "name": "Explore/Live Segments", "status": "CLOSED", "created": "2026-04-21", "completed": "2026-05-21", "pm": "Maria Reinosa", "requesters": ["Elana Kalish", "Caitlin Stanley", "Jess Schiazza"], "strava_team": null, "team_inferred": false, "summary": "Two key visuals promoting recent features: Apple Watch off-route haptic alerts, and the mobile Route Builder for planning runs, rides and hikes.", "deliverables": ["Creative 1: 2 club hero post options at 1080x1080 and 1080x1920", "Creative 2: 2 static image options at 1080x1080", "PNG exports (motion loop dropped from scope)", "Figma working file"], "links": [{"label": "Briefing call recording (brief)", "url": "https://drive.google.com/file/d/14wrKDy0w8qpluaJIVbI_1JEi5061dUre/view?usp=sharing", "kind": "drive"}, {"label": "Briefing doc (brief)", "url": "https://docs.google.com/document/d/1XPBfmj7-bAU99HIGTDHB6npo19gICra2wtfcTbb5Pek/edit?tab=t.0", "kind": "other"}, {"label": "Record and Navigation specs Figma (reference)", "url": "https://figma.com/design/GrSMKo29q0QPPQtxASMq9y/Record---Navigation--specs-?node-id=4158-74256&p=f&t=UYH3MdRUJombFTQv-0", "kind": "figma"}, {"label": "Summer on Strava Routes GTM Figma (reference)", "url": "https://figma.com/design/zl3NhZg7rG5i7GvGp5tko8/Summer-on-Strava-Routes-GTM?node-id=4475-18131&t=XDpMPMS7YRyB0ExK-0", "kind": "figma"}], "budget": {"usd_best": 2348.2, "usd_high": 2681.4, "usd_charged": 1894.2, "credits_best": 29.3525, "credits_charged": 23.6775, "hours_logged": 21.69}, "comps": [["Creative 1: 2 options", 8.25, 10.73], ["Creative 1: resize", 1.4, 1.54], ["Creative 2: 2 options", 7.44, 8.18]], "team": [{"n": "Amori Gerber", "r": "Designer", "h": 12.6}, {"n": "Jess Uhren", "r": "Designer", "h": 0.75}], "gal": [["img/223704.jpg", 608, 760]]}, {"id": 222964, "name": "Web Reg App Download Nudge", "status": "CLOSED", "created": "2026-04-20", "completed": "2026-05-14", "pm": "Maria Reinosa", "requesters": ["Jessica Wang", "Stephanie Dureau"], "strava_team": "Growth Marketing", "team_inferred": false, "summary": "A lifecycle email nudging web registrants who have not yet downloaded the Strava app to install it, to improve new-user retention.", "deliverables": ["1 email with 2 CTAs at standard email specs", "Figma working file and final exports (English only, no L10)"], "links": [{"label": "Slack thread (brief)", "url": "https://konsus.slack.com/archives/C059X4K8FU7/p1777327060789219", "kind": "other"}, {"label": "Kick-off recording (brief, not a delivery)", "url": "https://drive.google.com/file/d/1J3fksnBvGByL_Hij2valCSqJ9f3naN2m/view", "kind": "drive"}, {"label": "CTA landing page (reference)", "url": "https://www.strava.com/mobile", "kind": "other"}], "budget": {"usd_best": 3120.8, "usd_high": 3344.8, "usd_charged": 2925.8, "credits_best": 39.01, "credits_charged": 36.5725, "hours_logged": 31.46}, "comps": [["Design Email", 8, 8.8], ["Copy Email", 14.4, 15.84]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 11.7}, {"n": "Amori Gerber", "r": "Designer", "h": 6.5}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 2.25}, {"n": "Jess Uhren", "r": "Designer", "h": 0}], "gal": [["assets/222964/01.jpg", 1000, 528], ["assets/222964/02.jpg", 828, 676], ["assets/222964/03.jpg", 1000, 409], ["assets/222964/04.jpg", 1000, 409], ["assets/222964/05.jpg", 1000, 409]]}, {"id": 220737, "name": "Abandon Cart Plan Merchandising Email Retargeting", "status": "CLOSED", "created": "2026-04-17", "completed": "2026-06-09", "pm": "Maria Reinosa", "requesters": ["Casey Temanson", "Stephanie Dureau"], "strava_team": "Growth Marketing", "team_inferred": false, "summary": "Retargeting emails for users who reached checkout but did not subscribe, showcasing the subscription plan options.", "deliverables": ["2 email options, each with 4x subject line and preheader", "Ticker-tape banner exported separately in mobile and desktop versions", "Figma working file, exports and L10 doc"], "links": [{"label": "Slack thread (brief)", "url": "https://konsus.slack.com/archives/C059X4K8FU7/p1777652884183829", "kind": "other"}, {"label": "Kick-off recording (brief, not a delivery)", "url": "https://drive.google.com/file/d/1HT6kLmt56XgzxWHZyt4o1KY-sap8ztqs/view", "kind": "drive"}, {"label": "Image export folder shared in chat (naming convention reference)", "url": "https://drive.google.com/drive/folders/16p4XKex7ZIrETbogMDb85QRHeqv6XTvG", "kind": "drive"}, {"label": "Strava Brand Guidelines Figma (reference)", "url": "https://www.figma.com/design/zq7eDHz8FIusfDQCBDa89x/Strava-Brand-Guidelines---Style-Guides?node-id=5320-41324&p=f&t=ox29YpgPcYMORVFh-0", "kind": "figma"}], "budget": {"usd_best": 3291.8, "usd_high": 3528.8, "usd_charged": 3035.0, "credits_best": 41.1475, "credits_charged": 37.9375, "hours_logged": 32.65}, "comps": [["Copy Emails", 14.4, 15.84], ["Design Emails", 9.31, 10.24]], "team": [{"n": "Claire Sebastiao", "r": "Copywriter", "h": 10.75}, {"n": "Amori Gerber", "r": "Designer", "h": 7}, {"n": "Danielle Houston", "r": "Copywriter", "h": 2.4}, {"n": "Agustina Boer", "r": "Designer", "h": 1}, {"n": "Jess Uhren", "r": "Designer", "h": 0}], "gal": [["assets/220737/01.jpg", 1000, 347], ["assets/220737/02.jpg", 1000, 347], ["assets/220737/03.jpg", 1000, 347], ["assets/220737/04.jpg", 1000, 347], ["assets/220737/05.jpg", 1000, 350]]}, {"id": 205958, "name": "Best Efforts - Email", "status": "CLOSED", "created": "2026-03-27", "completed": "2026-04-28", "pm": "Maria Reinosa", "requesters": ["Jessica Rosser", "Stephanie Dureau", "Jess Schiazza"], "strava_team": "Growth Marketing", "team_inferred": true, "summary": "Reinvention of Best Efforts as a motivating progress tool, delivered as an email and a Dorado.", "deliverables": ["1 email (free user and subscriber versions, desktop and mobile layouts)", "1 Dorado at standard specs", "Figma EXT file, Google exports and L10 doc"], "links": [{"label": "EXT Figma (delivery)", "url": "https://www.figma.com/design/amoYyuSWDXPCTPYsbr20Wv/-EXT--Strava-205958-Best-Efforts?node-id=20154-2819", "kind": "figma"}, {"label": "Google Exports folder (delivery)", "url": "https://drive.google.com/drive/folders/1HTcT7MFlNMucBsoby6rRc-0GWm_4PTIQ", "kind": "drive"}, {"label": "L10 doc (delivery)", "url": "https://docs.google.com/spreadsheets/d/1kSXIMadbVdAWF6imts5aCZLpOBtYQ0cp2pACu2hZcpA/edit?gid=1123310798#gid=1123310798", "kind": "other"}, {"label": "Brief doc", "url": "https://docs.google.com/document/d/1zjHTtw1-ErqKUBKz11gmJv6G2ExODsQk2a8SjoQ-P1c/edit?tab=t.gpdyzfwam8er", "kind": "other"}, {"label": "Slack thread (brief)", "url": "https://konsus.slack.com/archives/C059X4K8FU7/p1774247323886139", "kind": "other"}, {"label": "Kick-off recording (brief, not a delivery)", "url": "https://drive.google.com/file/d/1d15VMXqw6RsQGWcrBFgJ5VuySHDfBlG5/view", "kind": "drive"}, {"label": "Game of Strava Figma (inspiration)", "url": "https://www.figma.com/design/Iojj0RQaI3U4WrC7wnONBB/Game-of-Strava--Jessica-s-Version-?node-id=4546-94639&t=hiImfHwAya4tMkTe-0", "kind": "figma"}], "budget": {"usd_best": 2993.6, "usd_high": 3296.4, "usd_charged": 2556.0, "credits_best": 37.42, "credits_charged": 31.95, "hours_logged": 30.55}, "comps": [["Copy for Dorado and Email", 9.6, 10.56], ["Design for Dorado and Email", 7, 7.7], ["New version: copy", 4, 5.2], ["New version: design", 1.7, 2.21]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 15.35}, {"n": "Amori Gerber", "r": "Designer", "h": 7.2}, {"n": "Jess Uhren", "r": "Designer", "h": 0}], "gal": [["assets/205958/01.jpg", 640, 850], ["assets/205958/02.jpg", 414, 943], ["assets/205958/03.jpg", 640, 918], ["assets/205958/04.jpg", 1000, 652], ["assets/205958/05.jpg", 960, 515], ["assets/205958/06.jpg", 1000, 652]]}, {"id": 205568, "name": "Goals Creative", "status": "CLOSED", "created": "2026-03-25", "completed": "2026-04-30", "pm": "Maria Reinosa", "requesters": ["Jessica Rosser", "Stephanie Dureau", "Jess Schiazza"], "strava_team": "Growth Marketing", "team_inferred": true, "summary": "Three overlay Dorados driving Goals usage and renewal for subscribers and free users.", "deliverables": ["3 overlay Dorados (2 subscriber, 1 free user) at standard Dorado specs", "Final overlay as one full image in black, white and transparent options, with button and close icon removed", "Figma EXT file, Google exports and L10 doc"], "links": [{"label": "EXT Figma (delivery)", "url": "https://www.figma.com/design/mbo2gsGB7jcAl3fVpLbwrz/-EXT--Strava-205568-Goals?node-id=18151-600&t=1bKtMvk7xuML0sxC-0", "kind": "figma"}, {"label": "EXT Figma, second frame (delivery)", "url": "https://www.figma.com/design/mbo2gsGB7jcAl3fVpLbwrz/-EXT--Strava-205568-Goals?node-id=2-38", "kind": "figma"}, {"label": "Google Exports folder (delivery)", "url": "https://drive.google.com/drive/folders/1JtA5WsjvDwSp5eeNkq8joZrHvuJaxO63", "kind": "drive"}, {"label": "L10 doc (delivery)", "url": "https://docs.google.com/spreadsheets/d/1F6wvNxjgpi0X6RpPrtrEXdY5zelkID3F1AZ53qP1sT8/edit?gid=1123310798#gid=1123310798", "kind": "other"}, {"label": "Brief doc", "url": "https://docs.google.com/document/d/1UUy964JIHcwtApMKOV4KNnyyEqofHZI7iCQcTrvvARI/edit?tab=t.gpdyzfwam8er#bookmark=kix.ozfrnawpq9kj", "kind": "other"}, {"label": "Slack thread (brief)", "url": "https://konsus.slack.com/archives/C059X4K8FU7/p1774247323886139", "kind": "other"}, {"label": "Kick-off recording (brief, not a delivery)", "url": "https://drive.google.com/file/d/1d15VMXqw6RsQGWcrBFgJ5VuySHDfBlG5/view", "kind": "drive"}, {"label": "Focus System Figma (inspiration)", "url": "https://www.figma.com/design/q71yURsucEWqEcOgsfA9zs/Focus-System--Jessica-s-Version-?node-id=6382-72660&t=luJ9w4tk1wgbup5w-0", "kind": "figma"}], "budget": {"usd_best": 2076.6, "usd_high": 2313.6, "usd_charged": 1915.6, "credits_best": 25.9575, "credits_charged": 23.945, "hours_logged": 22.82}, "comps": [["Copywriting Dorados", 9.31, 10.24], ["Design Dorados", 6, 7.8]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 9.5}, {"n": "Amori Gerber", "r": "Designer", "h": 5}, {"n": "Jess Uhren", "r": "Designer", "h": 0}], "gal": [["assets/205568/01.jpg", 1000, 652], ["assets/205568/02.jpg", 960, 515], ["assets/205568/03.jpg", 562, 1000]]}, {"id": 205473, "name": "London Marathon Upsell", "status": "CLOSED", "created": "2026-03-24", "completed": "2026-04-28", "pm": "Maria Reinosa", "requesters": ["Jessica Wang", "Stephanie Dureau"], "strava_team": "Runna", "team_inferred": false, "summary": "Emails and Dorados promoting a Runna trial and the Combo subscription around the 2026 London Marathon.", "deliverables": ["3 emails (Subscriber A Runna trial, Subscriber B Combo SKU, Free user), each with 6x subject line and preheader", "3 Dorados (Free: Runna trial, Sub A: Runna trial, Sub B: Combo SKU)", "Standard email and Dorado specs, final exports and L10 doc"], "links": [{"label": "Google Exports folder (delivery)", "url": "https://drive.google.com/drive/folders/1D6VHFFrK4U6dnYfZA6CFGZWjfjCrGsI7", "kind": "drive"}, {"label": "L10 doc (delivery)", "url": "https://docs.google.com/spreadsheets/d/1CKKlxDzP_7wduZlFBNPtengrCOyw4u_hvPoihkcWvEI/edit?gid=1123310798#gid=1123310798", "kind": "other"}, {"label": "Image library folder (reference)", "url": "https://drive.google.com/drive/folders/1YwQsALI7al06_7rCDkmYe9gMANimjPya", "kind": "drive"}, {"label": "Runna logo share folder (asset share)", "url": "https://drive.google.com/drive/folders/1Ki7DijThrsZpSVSBeajGM266Em7n_WNf?usp=sharing", "kind": "drive"}, {"label": "Slack thread (brief)", "url": "https://konsus.slack.com/archives/C059X4K8FU7/p1775148379167959", "kind": "other"}, {"label": "Kick-off recording (brief, not a delivery)", "url": "https://drive.google.com/file/d/1M33zDfVXKgHHptzjsj8fTlZtZSo4cLgM/view", "kind": "drive"}], "budget": {"usd_best": 6015.0, "usd_high": 6481.0, "usd_charged": 5556.0, "credits_best": 75.1875, "credits_charged": 69.45, "hours_logged": 58.7}, "comps": [["Dorados + Email Copy", 25.27, 27.8], ["Dorados + Email Design", 21.28, 23.41]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 20}, {"n": "Amori Gerber", "r": "Designer", "h": 18}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 5}, {"n": "Jess Uhren", "r": "Designer", "h": 0}], "gal": [["img/205473.jpg", 760, 253]]}, {"id": 205195, "name": "Apple \"Remind Me Later\" Retargeting (FTUE)", "status": "CLOSED", "created": "2026-03-18", "completed": "2026-05-06", "pm": "Maria Reinosa", "requesters": ["Jessica Wang", "Stephanie Dureau"], "strava_team": "Growth Marketing", "team_inferred": false, "summary": "A retargeting flow for users who chose Remind Me Later in onboarding and have an Apple Watch detected, nudging them to connect the device.", "deliverables": ["1 email with 2 CTA placements", "1 push notification", "1 Dorado, at standard specs", "Figma EXT file, Google exports and L10 doc (several revision rounds after Apple feedback)"], "links": [{"label": "EXT Figma (final)", "url": "https://www.figma.com/design/P3sg6NJjbNgLd41K7AfUYD/-EXT--Strava-205195-Apple-Remind-Me-Later-Retargeting?node-id=20121-580&p=f&t=mgTjOONvtvjp9UA9-0", "kind": "figma"}, {"label": "Final Files folder (L10 and Google Exports)", "url": "https://drive.google.com/drive/folders/11K-34TeDu-ho68NjV2FcR0HoYo7BHtJu", "kind": "drive"}, {"label": "Exports folder (delivery)", "url": "https://drive.google.com/drive/u/1/folders/132vEtywy6dzpjV_IiyOUqCJackWGi1Y-", "kind": "drive"}, {"label": "L10 doc (delivery)", "url": "https://docs.google.com/spreadsheets/d/18-ezSN_AIXI78BJOZsYjPLXjKRIYLHh4kkCP5DNhato/edit?gid=1981808949#gid=1981808949", "kind": "other"}, {"label": "Slack thread (brief)", "url": "https://konsus.slack.com/archives/C059X4K8FU7/p1773864922923859", "kind": "other"}, {"label": "Kick-off recording (brief, not a delivery)", "url": "https://drive.google.com/file/d/18B0ORngB9nQ-GFnZLH4F19ZQEcgXX3Pd/view?usp=sharing", "kind": "drive"}], "budget": {"usd_best": 9600.0, "usd_high": 10320.0, "usd_charged": 6226.8, "credits_best": 120.0, "credits_charged": 77.835, "hours_logged": 51.89}, "comps": [["Design", 33.6, 36.96], ["Copy", 26.4, 29.04]], "team": [{"n": "Amori Gerber", "r": "Designer", "h": 20}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 5.75}, {"n": "Danielle Houston", "r": "Copywriter", "h": 4.04}, {"n": "Gabriel Perdomo Motta", "r": "Designer", "h": 2.1}], "gal": [["assets/205195/01.jpg", 358, 1000], ["assets/205195/02.jpg", 1000, 650], ["assets/205195/03.jpg", 1000, 222]]}, {"id": 204234, "name": "Q1 26 Referrals Pilot", "status": "CLOSED", "created": "2026-03-03", "completed": "2026-03-25", "pm": "Maria Reinosa", "requesters": ["Lily Janson", "Stephanie Dureau", "Aakash Malhotra"], "strava_team": "Growth Marketing", "team_inferred": false, "summary": "A version 1 referral pilot email set offering socks merchandise and a discounted subscription.", "deliverables": ["5 emails: 1a Socks/Intro Offer, 1b No Socks/Intro Offer, 2a Socks/Last Chance, 2b No Socks/Last Chance, 3a Socks Redemption", "2 subject line and preheader sets, with room for T&Cs", "Figma file (final delivery was posted in a related project thread)"], "links": [{"label": "Slack thread (brief)", "url": "https://konsus.slack.com/archives/C059X4K8FU7/p1772555168898379", "kind": "other"}, {"label": "Referrals Pilot V1 Test brief (Confluence)", "url": "https://strava.atlassian.net/wiki/spaces/GM/pages/3880058884/Referrals+Pilot+V1+Test", "kind": "other"}, {"label": "Sock assets folder (reference)", "url": "https://drive.google.com/drive/folders/1KPbo6iaCsHKywPUFHKA0OuHSCwYaxd2n", "kind": "drive"}], "budget": {"usd_best": 6443.2, "usd_high": 6921.2, "usd_charged": 5765.0, "credits_best": 80.54, "credits_charged": 72.0625, "hours_logged": 61.9}, "comps": [["Copy", 23.94, 26.33], ["Design", 23.94, 26.33]], "team": [{"n": "Danielle Houston", "r": "Copywriter", "h": 18}, {"n": "Gabriel Perdomo Motta", "r": "Designer", "h": 10}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 6}, {"n": "Amori Gerber", "r": "Designer", "h": 5}, {"n": "Nicolas Seculini", "r": "Designer", "h": 2.5}], "gal": [["assets/204234/01.jpg", 1000, 528], ["assets/204234/02.jpg", 1000, 501], ["assets/204234/03.jpg", 1000, 757], ["assets/204234/04.jpg", 1000, 734]]}, {"id": 203794, "name": "Streaks Feature Edu - Email", "status": "CLOSED", "created": "2026-02-23", "completed": "2026-03-10", "pm": "Maria Reinosa", "requesters": ["Cade Peebles", "Stephanie Dureau", "Jessica Rosser"], "strava_team": "Growth Marketing", "team_inferred": false, "summary": "A single education email explaining the Streaks feature, with a streaks calendar on the progress page and how streaks work.", "deliverables": ["1 email: header with UI image, body with 3 icons and text on how streaks work, footer", "Copy and design, two draft rounds", "Final exports and localisation doc, delivered 6 March 2026"], "links": [{"label": "Streaks Feature Education Figma (working file shared by Strava)", "url": "https://www.figma.com/design/JYcMWhYCzyjbcP7DsWGiLq/Streaks-Feature-Education---Email?node-id=0-1&p=f&t=ZGJRwbZ2CWtFQvmo-0", "kind": "figma"}, {"label": "Streaks Feature Education brief (Confluence)", "url": "https://strava.atlassian.net/wiki/spaces/GM/pages/3869966586/Streaks+Feature+Education+-+Email", "kind": "other"}], "budget": {"usd_best": 2286.4, "usd_high": 2446.4, "usd_charged": 1936.4, "credits_best": 28.58, "credits_charged": 24.205, "hours_logged": 21.08}, "comps": [["Copy Email", 8, 8.8], ["Design Email", 8, 8.8]], "team": [{"n": "Gabriel Perdomo Motta", "r": "Designer", "h": 6}, {"n": "Danielle Houston", "r": "Copywriter", "h": 4.75}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 1.25}, {"n": "Nicolas Seculini", "r": "Designer", "h": 0.5}], "gal": [["assets/203794/01.jpg", 1000, 606], ["assets/203794/02.jpg", 828, 786]]}, {"id": 203664, "name": "Project Atlas", "status": "CLOSED", "created": "2026-02-20", "completed": "2026-03-10", "pm": "Maria Reinosa", "requesters": ["Jessica Rosser", "Stephanie Dureau"], "strava_team": "Growth Marketing", "team_inferred": false, "summary": "Localised Dorado and Instagram story creative built around a Hey greeting in 10 languages with country flags.", "deliverables": ["Dorado overlay visuals with Hey in 10 languages", "Instagram story direction (Hello plus country flag in a transparent story frame)", "Exports and one localisation doc covering all 10 countries", "Three draft rounds before final exports"], "links": [{"label": "Project Atlas brief doc", "url": "https://docs.google.com/document/d/1FxcnNJnQD1Lp-MuzMfkQGqVhUerG2vq28D9KT7iCYBk/edit?tab=t.gpdyzfwam8er", "kind": "other"}], "budget": {"usd_best": 4434.6, "usd_high": 4767.6, "usd_charged": 4034.6, "credits_best": 55.4325, "credits_charged": 50.4325, "hours_logged": 43.12}, "comps": [["Design assets", 17.29, 19.02], ["Copywriting for assets", 15.96, 17.56]], "team": [{"n": "Gabriel Perdomo Motta", "r": "Designer", "h": 16}, {"n": "Danielle Houston", "r": "Copywriter", "h": 7.5}, {"n": "Nicolas Seculini", "r": "Designer", "h": 3}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 2.75}], "gal": [["assets/203664/01.jpg", 1000, 400], ["assets/203664/02.jpg", 1000, 835], ["assets/203664/03.jpg", 1000, 889], ["assets/203664/04.jpg", 1000, 331], ["assets/203664/05.jpg", 1000, 475]]}, {"id": 202440, "name": "Superside Project (Jan kick-off)", "status": "CLOSED", "created": "2026-01-30", "completed": "2026-03-02", "pm": "Maria Reinosa", "requesters": ["Jessica Rosser", "Stephanie Dureau"], "strava_team": "Growth Marketing", "team_inferred": true, "summary": "A Dorado and press assets telling Apple users they may now see Apple Fitness+ workouts in their weekly Instant Workouts recommendations.", "deliverables": ["2 Dorados (1 subscriber, 1 free user)", "2 press assets: press site header at 5:2 (minimum 2500 px wide) and listing image at 1.2:1 (minimum 1500 px wide)", "Brief also lists an Apple Watch Routes Instagram post at 1080x1350 (4:5)", "Exports at 2x with L10 doc"], "links": [{"label": "EXT Figma, subscriber version (approved final)", "url": "https://www.figma.com/design/hFfJnB6HTSSyQGYjaYIjdp/-EXT--Strava-202440-Instant-Workouts-Apple-Watch-Routes?node-id=20173-9041&t=JJzS7R42hRROJ3QG-0", "kind": "figma"}, {"label": "EXT Figma, free version (approved final)", "url": "https://www.figma.com/design/hFfJnB6HTSSyQGYjaYIjdp/-EXT--Strava-202440-Instant-Workouts-Apple-Watch-Routes?node-id=20173-7583&t=JJzS7R42hRROJ3QG-0", "kind": "figma"}, {"label": "Brief doc", "url": "https://docs.google.com/document/d/1RO5WzSD6dDvZbJf7OFyELjDq7gZuSMVynQP5oX2gurw/edit?tab=t.0#bookmark=id.s2d9zrivzw5o", "kind": "other"}, {"label": "Instant Workouts Figma (reference)", "url": "https://www.figma.com/design/zNa1j6Orm21NsHVuG7COC2/Instant-Workouts--July---25---Copy-?node-id=15888-78636&t=Dr6HFVgvWqqhZQ8o-0", "kind": "figma"}, {"label": "Apple Watch Routes GTM club post asset Figma (reference)", "url": "https://www.figma.com/design/dLytKDRHABF7fPRyn7QHlm/-EXT--Strava-200080-Apple-Watch-Routes-GTM?node-id=22203-12208&t=sJtcv8D0xkpu5mDH-1", "kind": "figma"}], "budget": {"usd_best": 3322.0, "usd_high": 3561.0, "usd_charged": 3073.0, "credits_best": 41.525, "credits_charged": 38.4125, "hours_logged": 33.05}, "comps": [["Dorados, club post, press design", 10.64, 11.7], ["Dorados, club post, press copy", 13.3, 14.63]], "team": [{"n": "Amori Gerber", "r": "Designer", "h": 8}, {"n": "Danielle Houston", "r": "Copywriter", "h": 7.75}, {"n": "Gabriel Perdomo Motta", "r": "Designer", "h": 2.64}, {"n": "Claire Sebastiao", "r": "Copywriter", "h": 2}, {"n": "Nicolas Seculini", "r": "Designer", "h": 1.06}], "gal": [["assets/202440/01.jpg", 800, 1000], ["assets/202440/02.jpg", 1000, 400], ["assets/202440/03.jpg", 1000, 835], ["assets/202440/04.jpg", 1000, 652], ["assets/202440/05.jpg", 960, 524], ["assets/202440/06.jpg", 1000, 652]]}, {"id": 201220, "name": "Leaderboard Backfill", "status": "CLOSED", "created": "2026-01-12", "completed": "2026-01-19", "pm": "Juan Lopez Montano", "requesters": ["Jessica Rosser"], "strava_team": "Growth Marketing", "team_inferred": true, "summary": "A single club post image showing a phone push notification that tells users they are now in the top 10 after an e-bike leaderboard cleanup.", "deliverables": ["1 club post image at 1638x2048 px (reduced from 2 options)", "Exported image and Figma file"], "links": [{"label": "Copy doc (brief)", "url": "https://docs.google.com/document/d/1UdHNs3vSqNKIVJY0ELlFDGggQgov3pYhmv4RLuPP_x8/edit?tab=t.0#bookmark=id.n9id2dn34bta", "kind": "other"}], "budget": {"usd_best": 940.0, "usd_high": 998.0, "usd_charged": 992.0, "credits_best": 11.75, "credits_charged": 12.4, "hours_logged": 10.82}, "comps": [["Club post image", 5.8, 6.38]], "team": [{"n": "Amori Gerber", "r": "Designer", "h": 3.82}, {"n": "Gabriel Perdomo Motta", "r": "Designer", "h": 2.5}], "gal": [["assets/201220/01.jpg", 801, 1000]]}];
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const COLORS={'Growth Marketing':'#D8FF85','Social':'#A1D4FF','Runna':'#FFAFED','Retention':'#8DFDBA','Paid Media':'#FF9595','Not stated':'#E6D3B0'};
+const TEAMS=Object.keys(COLORS).filter(t=>DATA.some(p=>team(p)===t));
+function team(p){return p.strava_team&&COLORS[p.strava_team]?p.strava_team:'Not stated'}
+const usd=n=>n==null?'–':'$'+Math.round(n).toLocaleString('en-US');
+const k=n=>n>=1000?'$'+(n/1000).toFixed(n>=10000?0:1)+'k':usd(n);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const spend=p=>(p.budget&&(p.budget.usd_charged??p.budget.usd_best))||0;
+const live=p=>p.status!=='CLOSED';
+const T0=new Date('2026-01-01'),day=d=>(new Date(d)-T0)/864e5,MAXT=Math.round(day('2026-12-08')),DOM=364;
+const fmt=d=>{const x=new Date(d);return x.getDate()+' '+MONTHS[x.getMonth()]};
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const state={view:'map',team:null,q:'',sel:null,t:MAXT,min:0,hover:null};
+DATA.forEach(p=>{p._s=spend(p);p._c=day(p.created);p._e=p.completed?day(p.completed):MAXT});
+const BYSPEND=[...DATA].sort((a,b)=>b._s-a._s),MAXS=BYSPEND[0]._s,MAXDUR=Math.max(...DATA.map(p=>p._e-p._c));
+
+$('mb').max=Math.ceil(MAXS/500)*500;
+/* ---- build marks once ---- */
+const els={};
+$('marks').innerHTML=DATA.map(p=>`<button class="mk off" data-id="${p.id}" aria-label="${esc(p.name)}, ${usd(p._s)}"></button><span class="nm off in" data-id="${p.id}" aria-hidden="true">${esc(p.name)}</span><span class="am off in" aria-hidden="true">${k(p._s)}</span>`).join('');
+{const m=[...$('marks').children];DATA.forEach((p,i)=>{els[p.id]={mk:m[i*3],nm:m[i*3+1],am:m[i*3+2],team:team(p)};
+  els[p.id].mk.style.backgroundColor=COLORS[team(p)];
+  els[p.id].mk.classList.toggle('live',live(p))})}
+const gEls={};
+$('grps').innerHTML=TEAMS.map(t=>`<div class="grp off" data-t="${t}"><span style="color:${COLORS[t]}"></span></div>`).join('');
+[...$('grps').children].forEach(g=>gEls[g.dataset.t]=g);
+
+/* ---- filtering ---- */
+function base(){
+  const q=state.q.toLowerCase();
+  return DATA.filter(p=>(!state.team||team(p)===state.team)&&p._s>=state.min&&
+    (!q||[p.name,p.summary,p.strava_team,...(p.requesters||[])].join(' ').toLowerCase().includes(q)));
+}
+/* ---- layouts ---- */
+function squarify(items,x,y,w,h){
+  const total=items.reduce((a,i)=>a+i.v,0),sc=w*h/total,out=[];
+  const list=items.map(i=>({i,a:i.v*sc}));let row=[];
+  const sum=r=>r.reduce((a,b)=>a+b.a,0);
+  const worst=(r,s)=>{const t=sum(r),mx=Math.max(...r.map(b=>b.a)),mn=Math.min(...r.map(b=>b.a));return Math.max(s*s*mx/(t*t),t*t/(s*s*mn))};
+  const lay=r=>{const t=sum(r);
+    if(w>=h){const rw=t/h;let yy=y;r.forEach(b=>{const bh=b.a/rw;out.push({it:b.i,x,y:yy,w:rw,h:bh});yy+=bh});x+=rw;w-=rw}
+    else{const rh=t/w;let xx=x;r.forEach(b=>{const bw=b.a/rh;out.push({it:b.i,x:xx,y,w:bw,h:rh});xx+=bw});y+=rh;h-=rh}};
+  while(list.length){const b=list[0],s=Math.min(w,h);
+    if(!row.length||worst([...row,b],s)<=worst(row,s)){row.push(b);list.shift()}else{lay(row);row=[]}}
+  if(row.length)lay(row);
+  return out;
+}
+const LW=W=>W<640?100:190;
+function lMap(list,W){
+  const H=Math.round(Math.min(Math.max(W*.62,460),640)),R={},G={};
+  const groups=TEAMS.map(t=>({t,items:list.filter(p=>team(p)===t).sort((a,b)=>b._s-a._s)})).filter(g=>g.items.length)
+    .map(g=>({...g,v:g.items.reduce((a,p)=>a+Math.max(p._s,1),0)})).sort((a,b)=>b.v-a.v);
+  squarify(groups,0,0,W,H).forEach(({it:g,x,y,w,h:gh})=>{
+    const gap=3,hd=gh>70&&w>110?24:4;
+    G[g.t]={x:x+gap/2,y:y+gap/2,w:w-gap,h:gh-gap,label:hd>4?g.t+' · '+k(g.v):''};
+    const ix=x+gap/2+3,iy=y+gap/2+hd,iw=w-gap-6,ih=gh-gap-hd-3;
+    if(iw<=0||ih<=0)return;
+    squarify(g.items.map(p=>({p,v:Math.max(p._s,1)})),ix,iy,iw,ih).forEach(({it,x:tx,y:ty,w:tw,h:th})=>{
+      R[it.p.id]={x:tx+1,y:ty+1,w:tw-2,h:th-2,mode:'in',nm:tw>78&&th>40,am:tw>78&&th>62};
+    });
+  });
+  return {H,R,G,fx:''};
+}
+function lMonth(list,W){
+  const H=500,B=H-28,top=36,cw=W/12,R={};
+  const tot=Array(12).fill(0);list.forEach(p=>tot[new Date(p.created).getMonth()]+=p._s);
+  const sc=(B-top)/Math.max(...tot,1);
+  const stacks=Array.from({length:12},()=>[]);
+  [...list].sort((a,b)=>TEAMS.indexOf(team(a))-TEAMS.indexOf(team(b))||b._s-a._s).forEach(p=>stacks[new Date(p.created).getMonth()].push(p));
+  let fx='';
+  stacks.forEach((s,m)=>{let y=B;
+    s.forEach(p=>{const h=Math.max(p._s*sc,2);y-=h;R[p.id]={x:m*cw+4,y:y+1,w:cw-8,h:h-1,mode:'in',nm:h>34&&cw>56,am:false}});
+    fx+=`<span class="lb" style="left:${m*cw}px;width:${cw}px;text-align:center;top:${B+6}px">${MONTHS[m]}</span>`;
+    if(tot[m])fx+=`<span class="lb" style="left:${m*cw}px;width:${cw}px;text-align:center;top:${B-tot[m]*sc-20}px;color:var(--base)">${k(tot[m])}</span>`;
+  });
+  fx+=`<span class="ln" style="left:0;top:${B}px;width:100%;height:1px"></span>`;
+  return {H,R,G:{},fx};
+}
+function lTime(list,W){
+  const lw=LW(W),x0=lw+10,pw=W-x0-64,R={},rows=[...list].sort((a,b)=>a._c-b._c),H=rows.length*22+36;
+  let fx='';
+  for(let m=0;m<12;m++){const dd=day(`2026-${String(m+1).padStart(2,'0')}-01`),x=x0+dd/DOM*pw;
+    fx+=`<span class="ln" style="left:${x}px;top:22px;height:${H-22}px"></span><span class="lb" style="left:${x+4}px;top:2px">${MONTHS[m]}</span>`}
+  if(state.t<MAXT)fx+=`<span class="cut" style="left:${x0+state.t/DOM*pw}px;top:20px;height:${H-20}px"></span>`;
+  rows.forEach((p,i)=>{const y=36+i*22,s=x0+p._c/DOM*pw,e=x0+Math.min(p._e,state.t)/DOM*pw;
+    R[p.id]={x:s,y:y+3,w:Math.max(e-s,6),h:14,mode:'out',bar:true,nm:true,am:true,nmBox:{x:6,y:y-1,w:lw-8,h:20},amBox:{x:W-58,y:y-1,w:58,h:20,right:true}}});
+  return {H,R,G:{},fx};
+}
+function lList(list,W){
+  const lw=LW(W),x0=lw+10,pw=W-x0-72,R={},rows=[...list].sort((a,b)=>b._s-a._s),H=rows.length*26+40,mx=Math.max(...rows.map(p=>p._s),1);
+  let fx='';const step=mx>9000?5000:2500;
+  for(let v=0;v<=mx;v+=step){const x=x0+v/mx*pw;fx+=`<span class="ln" style="left:${x}px;top:22px;height:${H-22}px"></span><span class="lb" style="left:${x+4}px;top:2px">${v?k(v):'$0'}</span>`}
+  rows.forEach((p,i)=>{const y=34+i*26,w=Math.max(p._s/mx*pw,4);
+    R[p.id]={x:x0,y:y+4,w,h:16,mode:'out',bar:true,nm:true,am:true,nmBox:{x:6,y:y+2,w:lw-8,h:20},amBox:{x:x0+w+8,y:y+2,w:64,h:20}}});
+  return {H,R,G:{},fx};
+}
+const LAY={map:lMap,month:lMonth,time:lTime,list:lList};
+
+/* ---- render ---- */
+const px=(e,x,y,w,h)=>{const s=e.style;s.left=x+'px';s.top=y+'px';if(w!=null){s.width=w+'px';s.height=h+'px'}};
+let lastView=null,lastW=0,fxSwap=0;
+function render(){
+  const cv=$('canvas'),W=cv.clientWidth;lastW=W;
+  const b=base(),vis=b.filter(p=>p._c<=state.t),visSet=new Set(vis.map(p=>p.id));
+  if(state.sel&&!visSet.has(state.sel))state.sel=null;
+  const L=LAY[state.view](vis,W);
+  cv.style.height=L.H+'px';
+  const fresh=lastView!==state.view;lastView=state.view;
+  const fx=$('fx');fx.innerHTML=L.fx;
+  if(fresh){fx.classList.remove('fresh');void fx.offsetWidth;fx.classList.add('fresh')}
+  TEAMS.forEach(t=>{const g=gEls[t],r=L.G[t];
+    if(r&&state.view==='map'){g.classList.remove('off');px(g,r.x,r.y,r.w,r.h);g.firstChild.textContent=r.label}else g.classList.add('off')});
+  DATA.forEach(p=>{
+    const e=els[p.id],r=L.R[p.id],on=visSet.has(p.id)&&r;
+    [e.mk,e.nm,e.am].forEach(x=>x.classList.toggle('off',!on));
+    if(!on)return;
+    px(e.mk,r.x,r.y,r.w,r.h);
+    e.mk.classList.toggle('bar',!!r.bar);
+    e.mk.classList.toggle('sel',state.sel===p.id);
+    const out=r.mode==='out';
+    e.nm.classList.toggle('out',out);e.nm.classList.toggle('in',!out);e.am.classList.toggle('out',out);e.am.classList.toggle('in',!out);
+    e.nm.classList.toggle('hide',!r.nm);e.am.classList.toggle('hide',!r.am);
+    if(out){const nb=r.nmBox,ab=r.amBox;px(e.nm,nb.x,nb.y,nb.w,nb.h);px(e.am,ab.x,ab.y,ab.w,ab.h);e.am.style.textAlign=ab.right?'right':'left'}
+    else{const av=r.h-14-(r.am?20:0),ln=Math.max(1,Math.min(3,Math.floor(av/14.5)));e.nm.style.webkitLineClamp=ln;px(e.nm,r.x+8,r.y+7,Math.max(r.w-16,0),ln*14.5+1);px(e.am,r.x+8,r.y+r.h-22,Math.max(r.w-16,0),16);e.am.style.textAlign='left'}
+  });
+  $('empty').classList.toggle('on',!vis.length);
+  applyHl();
+  stats(vis);legend();drawPanel(vis);drawBreakdown(vis);moveThumb();heroSync();
+}
+function applyHl(){
+  const hl=state.hover;
+  DATA.forEach(p=>{const e=els[p.id],d=hl&&e.team!==hl;[e.mk,e.nm,e.am].forEach(x=>x.classList.toggle('dim',!!d));if(hc[p.id])hc[p.id].classList.toggle('dim',!!d)});
+}
+/* count-up */
+const tw={};
+function tween(id,to,f){const el=$(id),from=tw[id]?tw[id].cur:0;if(REDUCE||from===to){el.textContent=f(to);tw[id]={cur:to};return}
+  cancelAnimationFrame(tw[id]&&tw[id].raf);const t0=performance.now(),d=550;const o=tw[id]={cur:from};
+  const step=n=>{const p=Math.min((n-t0)/d,1),e=1-Math.pow(1-p,3);o.cur=from+(to-from)*e;el.textContent=f(Math.round(o.cur));if(p<1)o.raf=requestAnimationFrame(step);else o.cur=to};o.raf=requestAnimationFrame(step)}
+function stats(vis){tween('eN',vis.length,n=>n);tween('eB',vis.reduce((a,p)=>a+p._s,0),usd)}
+function legend(){
+  document.querySelectorAll('.legend').forEach(lg=>{
+    const cut=lg.id!=='legendH';
+    if(!lg.children.length){
+      lg.innerHTML=`<button class="chip" data-t="" aria-pressed="true">All projects<small></small></button>`+TEAMS.map(t=>`<button class="chip" data-t="${t}" aria-pressed="false"><i style="background:${COLORS[t]}"></i>${t}<small></small></button>`).join('');
+      lg.querySelectorAll('.chip').forEach(c=>{
+        c.onclick=()=>{const t=c.dataset.t;state.team=(!t||state.team===t)?null:t;render()};
+        c.onmouseenter=()=>{state.hover=c.dataset.t||null;applyHl()};c.onmouseleave=()=>{state.hover=null;applyHl()}});
+    }
+    const q=state.q.toLowerCase();
+    lg.querySelectorAll('.chip').forEach(c=>{
+      const t=c.dataset.t,m=DATA.filter(p=>(!t||team(p)===t)&&p._s>=state.min&&(!cut||p._c<=state.t)&&(!q||[p.name,p.summary,p.strava_team,...(p.requesters||[])].join(' ').toLowerCase().includes(q)));
+      c.setAttribute('aria-pressed',state.team===(t||null));c.querySelector('small').textContent=k(m.reduce((a,p)=>a+p._s,0));
+    });
+  });
+}
+function link(p){
+  const L=(p.links||[]).filter(l=>l&&l.url),skip=/brief|kick|record|reference|guide/i;
+  const f=L.find(l=>/final|deliver|export|\bEXT\b/i.test(l.label||'')&&!skip.test(l.label||''))||L.find(l=>!skip.test(l.label||''));
+  if(!f)return '<span class="hint">Delivered as chat attachments</span>';
+  return `<a class="btn ${live(p)?'btn--ghost':''}" href="${esc(f.url)}" target="_blank" rel="noopener">${live(p)?'Working files':'Final files'} ↗</a>`;
+}
+
+const bd=p=>p.budget||{};
+const num=n=>Math.round(n).toLocaleString('en-US');
+const crPct=p=>{const b=bd(p);return b.credits_best?Math.min(100,b.credits_charged/b.credits_best*100):0};
+const crTxt=p=>{const b=bd(p);return b.credits_charged==null?'–':num(b.credits_charged)+' of '+num(b.credits_best)};
+const estTxt=p=>{const b=bd(p);return `Estimated ${k(b.usd_best)}–${k(b.usd_high)} · ${num(b.hours_logged||0)} hours logged`};
+const sumOf=(a,f)=>a.reduce((s,p)=>s+(f(p)||0),0);
+function drawBreakdown(vis){
+  const rows=TEAMS.map(t=>{const m=vis.filter(p=>team(p)===t);return{t,n:m.length,usd:sumOf(m,p=>bd(p).usd_charged),best:sumOf(m,p=>bd(p).usd_best),cr:sumOf(m,p=>bd(p).credits_charged),crb:sumOf(m,p=>bd(p).credits_best),h:sumOf(m,p=>bd(p).hours_logged)}}).filter(r=>r.n).sort((a,b)=>b.usd-a.usd);
+  const U=sumOf(vis,p=>bd(p).usd_charged),UB=sumOf(vis,p=>bd(p).usd_best),UH=sumOf(vis,p=>bd(p).usd_high),C=sumOf(vis,p=>bd(p).credits_charged),CB=sumOf(vis,p=>bd(p).credits_best),H=sumOf(vis,p=>bd(p).hours_logged);
+  const pct=(a,b)=>b?Math.round(a/b*100):0,rate=C?U/C:0,maxU=Math.max(1,...rows.map(r=>r.usd));
+  const ev=$('brk');
+  if(!vis.length){ev.innerHTML='<p class="hint">Nothing matches the current filters.</p>';return}
+  const stack=rows.map(r=>`<i style="width:${r.usd/U*100}%;background:${COLORS[r.t]}" title="${esc(r.t)} ${usd(r.usd)}"></i>`).join('');
+  const cstack=rows.map(r=>`<i style="width:${r.cr/C*100}%;background:${COLORS[r.t]}" title="${esc(r.t)} ${num(r.cr)} credits"></i>`).join('');
+  ev.innerHTML=`
+  <article class="bk">
+    <header><h3>Budget breakdown</h3><span class="bk-sub">USD charged by team</span></header>
+    <div class="bk-big">${usd(U)}<small>across ${vis.length} project${vis.length>1?'s':''}</small></div>
+    <div class="stack-bar">${stack}</div>
+    <div class="bk-rows">${rows.map(r=>`<div class="bk-r"><span class="tn"><i style="background:${COLORS[r.t]}"></i>${esc(r.t)}</span><span class="tr"><i style="width:${Math.max(3,r.usd/maxU*100)}%;background:${COLORS[r.t]}"></i></span><b>${usd(r.usd)}</b><em>${pct(r.usd,U)}%</em></div>`).join('')}</div>
+    <div class="bk-foot">
+      <div><span>Average per project</span><b>${usd(U/vis.length)}</b></div>
+      <div><span>Estimated</span><b>${k(UB)}–${k(UH)}</b></div>
+      <div><span>Charged vs best estimate</span><b>${pct(U,UB)}%</b></div>
+    </div>
+  </article>
+  <article class="bk">
+    <header><h3>Credit breakdown</h3><span class="bk-sub">Credits used vs estimated</span></header>
+    <div class="bk-big">${num(C)}<small>credits · about ${usd(rate)} each</small></div>
+    <div class="stack-bar">${cstack}</div>
+    <div class="bk-rows bk-rows--cr">${rows.map(r=>`<div class="bk-r"><span class="tn"><i style="background:${COLORS[r.t]}"></i>${esc(r.t)}</span><span class="tr"><i style="width:${Math.max(3,Math.min(100,r.cr/r.crb*100))}%;background:${COLORS[r.t]}"></i></span><b>${num(r.cr)} / ${num(r.crb)}</b><em>${num(r.h)} h</em></div>`).join('')}</div>
+    <div class="bk-foot">
+      <div><span>Average per project</span><b>${num(C/vis.length)} credits</b></div>
+      <div><span>Hours logged</span><b>${num(H)} h</b></div>
+      <div><span>Credits per hour</span><b>${H?(C/H).toFixed(1):'–'}</b></div>
+    </div>
+  </article>`;
+}
+let panelKey=null;
+function board(p){
+  const all=p.gal||[];if(!all.length)return'';
+  const isW=x=>x[1]/x[2]>=1.5,wide=isW(all[0]),g=all.filter(x=>isW(x)===wide),n=Math.min(g.length,wide?3:2),pick=[];
+  for(let i=0;i<n;i++){const j=g.length<=n?i:Math.round(i*(g.length-1)/(n-1||1));if(!pick.includes(j))pick.push(j)}
+  const sel=pick.map(j=>g[j]),ar=x=>x[1]/x[2],S=wide?sel.reduce((t,x)=>t+1/ar(x),0):sel.reduce((t,x)=>t+ar(x),0);
+  return `<div class="hc-img ${wide?'col':'row'}"><div class="bd" style="--s:${S.toFixed(4)};--n1:${sel.length-1}">${sel.map(x=>`<img src="${x[0]}" width="${x[1]}" height="${x[2]}" style="--ar:${ar(x).toFixed(4)}" alt="" loading="lazy" decoding="async">`).join('')}</div></div>`;
+}
+function gallery(p){
+  const g=p.gal||[];if(!g.length)return'';
+  return `<div class="pg">${g.map((x,i)=>`<button type="button" class="${x[1]/x[2]>1.4||g.length===1?'w':''}" data-src="${x[0]}" aria-label="Open image ${i+1} of ${g.length}"><img src="${x[0]}" width="${x[1]}" height="${x[2]}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`;
+}
+const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('');
+function pBreak(p){
+  const b=bd(p),cs=p.comps||[],tb=sumOf(cs,c=>c[1]),col=COLORS[team(p)],usdB=b.usd_best||0,crB=b.credits_best||0,ch=b.usd_charged;
+  const rows=(f,fmtv)=>cs.map(c=>{const sh=tb?c[1]/tb:0;return `<div class="pb-r" title="${esc(c[0])}"><span>${esc(c[0])}</span><span class="tr"><i data-w="${sh*100}" style="background:${col}"></i></span><b>${fmtv(f*sh)}</b></div>`}).join('');
+  const vs=ch!=null&&usdB?Math.round(ch/usdB*100):null;
+  const crv=b.credits_charged!=null&&crB?Math.round(b.credits_charged/crB*100):null;
+  const members=p.team||[],pal=['#D8FF85','#A1D4FF','#FFAFED','#8DFDBA','#FF9595','#E6D3B0'];
+  return `<div class="pb"><h4>Budget breakdown</h4>
+      <div class="pb-big">${ch!=null?usd(ch):'–'}<small>charged${vs!=null?` · ${vs}% of the ${usd(usdB)} estimate`:''}</small></div>
+      <p class="pb-n">Estimate range ${usd(usdB)} to ${usd(b.usd_high||0)}</p>
+      ${cs.length?rows(usdB,v=>k(v)):''}
+      ${cs.length?'<p class="pb-n">Split by each component\'s share of estimated hours, not by money logged.</p>':''}</div>
+    <div class="pb"><h4>Credit breakdown</h4>
+      <div class="pb-big">${b.credits_charged!=null?num(b.credits_charged):'–'}<small>credits used${crv!=null?` · ${crv}% of ${num(crB)} estimated`:''}</small></div>
+      <p class="pb-n">${num(b.hours_logged||0)} hours logged${b.hours_logged&&b.credits_charged?` · ${(b.credits_charged/b.hours_logged).toFixed(2)} credits per hour`:''}</p>
+      ${cs.length?rows(crB,v=>num(v)):''}</div>
+    <div class="pb"><h4>Superside team<em>${members.length+(p.pm?1:0)} people</em></h4>
+      ${p.pm?`<div class="pt"><u style="background:#fff">${ini(p.pm)}</u><span>${esc(p.pm)}<small>Project manager</small></span><b></b></div>`:''}
+      ${members.map((m,i)=>`<div class="pt"><u style="background:${pal[i%6]}">${ini(m.n)}</u><span>${esc(m.n)}<small>${esc(m.r)}</small></span><b>${m.h?m.h+' h':''}</b></div>`).join('')}
+      ${members.length?'':'<p class="pb-n">Team details unavailable.</p>'}</div>`;
+}
+function drawPanel(vis){
+  const p=DATA.find(x=>x.id===state.sel),key=p?p.id:'top:'+vis.slice(0,5).map(x=>x.id).join();
+  if(key===panelKey)return;panelKey=key;
+  const pn=$('panel');
+  if(p){
+    const who=(p.requesters||[]).join(', '),rank=BYSPEND.indexOf(p)+1,dur=Math.round(p._e-p._c);
+    pn.innerHTML=`<div class="meta"><span>${fmt(p.created)} → ${p.completed?fmt(p.completed):'now'}</span>${live(p)?'<span class="pill">In progress</span>':'<button class="close" id="x">Close ✕</button>'}</div>
+      <h3>${esc(p.name)}</h3>
+      <span class="tag"><i style="background:${COLORS[team(p)]}"></i>${esc(team(p))}${p.team_inferred?' · inferred':''}</span>
+      ${who?`<p class="who">Submitted by ${esc(who)}</p>`:''}
+      <p class="sum">${esc(p.summary||'')}</p>
+      ${p.fb?`<blockquote class="fb"><p>“${esc(p.fb.quote)}”</p><cite>${esc(p.fb.who)} · Strava</cite></blockquote>`:''}
+      <div class="viz">
+        <div class="vz"><span>Budget</span><span class="tr"><i data-w="${p._s/MAXS*100}" style="background:${COLORS[team(p)]}"></i></span><b>#${rank} of ${DATA.length}</b></div>
+        <div class="vz"><span>Duration</span><span class="tr"><i data-w="${dur/MAXDUR*100}" style="background:${COLORS[team(p)]}"></i></span><b>${dur} days</b></div>
+      </div>
+      ${link(p)}
+      ${pBreak(p)}
+      `;
+    const x=$('x');if(x)x.onclick=()=>{state.sel=null;render()};
+    requestAnimationFrame(()=>requestAnimationFrame(()=>pn.querySelectorAll('.tr i').forEach(i=>i.style.width=Math.max(+i.dataset.w,3)+'%')));
+  }else{
+    const top=vis.slice().sort((a,b)=>b._s-a._s).slice(0,5);
+    pn.innerHTML=`<p class="hint">Click any shape for details. Biggest in view:</p>
+      <div class="top3">${top.map(t=>`<button data-id="${t.id}"><span>${esc(t.name)}</span><b>${k(t._s)}</b></button>`).join('')||'<span class="hint">No matches</span>'}</div>`;
+    pn.querySelectorAll('.top3 button').forEach(b=>b.onclick=()=>select(+b.dataset.id));
+  }
+}
+function select(id){state.sel=state.sel===id?null:id;render()}
+function moveThumb(){
+  const b=[...document.querySelectorAll('#views button')],a=b.find(x=>x.dataset.v===state.view),th=$('thumb');
+  b.forEach(x=>x.setAttribute('aria-pressed',x===a));th.style.left=a.offsetLeft+'px';th.style.width=a.offsetWidth+'px';
+}
+
+/* ---- events ---- */
+document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>{state.view=b.dataset.v;render()});
+$('q').oninput=e=>{state.q=e.target.value;render()};
+$('mb').oninput=e=>{state.min=+e.target.value;$('mbOut').textContent=usd(state.min);render()};
+function setT(v,r=true){state.t=v;$('t').value=v;const d=new Date(T0.getTime()+v*864e5);$('tOut').textContent=v>=MAXT?'8 Dec':d.getUTCDate()+' '+MONTHS[d.getUTCMonth()];if(r)render()}
+$('t').oninput=e=>{stopPlay();setT(+e.target.value)};
+let playing=false,raf=0,lastTs=0,lastR=0;
+function stopPlay(){playing=false;cancelAnimationFrame(raf);$('playIcon').innerHTML='<path d="M2 1l11 6-11 6z"/>';$('play').setAttribute('aria-label','Play the year')}
+function startPlay(){if(state.t>=MAXT)setT(0);playing=true;lastTs=performance.now();lastR=0;
+  $('playIcon').innerHTML='<path d="M2 1h4v12H2zM8 1h4v12H8z"/>';$('play').setAttribute('aria-label','Pause');
+  const tick=ts=>{if(!playing)return;state.t=Math.min(MAXT,state.t+(ts-lastTs)/(REDUCE?400:11000)*MAXT);lastTs=ts;
+    if(ts-lastR>100||state.t>=MAXT){lastR=ts;setT(state.t)}else{$('t').value=state.t}
+    if(state.t>=MAXT){setT(MAXT);stopPlay()}else raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
+$('play').onclick=()=>playing?stopPlay():startPlay();
+$('lb').onclick=()=>$('lb').classList.remove('on');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('lb').classList.contains('on')){$('lb').classList.remove('on');return}if(e.key==='Escape'&&state.sel){state.sel=null;render()}});
+
+const mk=$('marks'),tip=$('tip');
+const idOf=e=>{const t=e.target.closest('[data-id]');return t&&t.closest('#marks')?+t.dataset.id:null};
+mk.addEventListener('click',e=>{const id=idOf(e);if(id)select(id)});
+mk.addEventListener('mouseover',e=>{const id=idOf(e);if(!id)return;const p=DATA.find(x=>x.id===id);
+  state.hover=team(p);applyHl();
+  tip.innerHTML=`<b>${esc(p.name)}</b><i style="background:${COLORS[team(p)]}"></i>${esc(team(p))}${(p.requesters||[]).length?'<br>'+esc(p.requesters.slice(0,3).join(', ')):''}<em>${usd(p._s)}</em>`;tip.classList.add('on')});
+mk.addEventListener('mousemove',e=>{const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+16;
+  if(x+w>innerWidth-8)x=e.clientX-w-16;if(y+h>innerHeight-8)y=e.clientY-h-16;tip.style.left=x+'px';tip.style.top=y+'px'});
+mk.addEventListener('mouseout',e=>{if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest('[data-id]')){state.hover=null;applyHl();tip.classList.remove('on')}});
+let gl=0;addEventListener('pointermove',e=>{if(gl)return;gl=requestAnimationFrame(()=>{gl=0;document.body.style.setProperty('--mx',e.clientX+'px');document.body.style.setProperty('--my',(e.clientY+scrollY)+'px')})});
+let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if($('canvas').clientWidth!==lastW)render()},120)}).observe($('canvas'));
+
+
+/* ---- hero: 3D cascade ---- */
+const hc={},HS={list:[],pos:0,target:0,top:0,range:1,key:'',raf:0,idx:-1,W:520,H:312,k:1};
+const ORD={budget:(a,b)=>b._s-a._s,new:(a,b)=>b._c-a._c,old:(a,b)=>a._c-b._c};
+state.order='budget';
+$('stack').innerHTML=DATA.map(p=>`<article class="hc ${live(p)?'live':''} ${(p.gal||[]).length?'img':''}" data-id="${p.id}" style="background:${COLORS[team(p)]};display:none" role="button" aria-label="${esc(p.name)}">${board(p)}<div class="hc-top"><span class="hc-n"></span><b class="hc-name">${esc(p.name)}</b><span class="hc-am">${k(p._s)}</span></div><div class="hc-bot"><div class="hc-big">${usd(p._s)}</div><div class="hc-meta"><span class="tag">${esc(team(p))}</span><span>${fmt(p.created)}${p.completed?' → '+fmt(p.completed):' → now'}</span></div></div></article>`).join('');
+[...$('stack').children].forEach((el,i)=>hc[DATA[i].id]=el);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),sm=t=>t*t*(3-2*t);
+function heroLayout(){
+  const vh=innerHeight,vw=innerWidth,mob=vw<900;
+  HS.W=Math.min(520,vw*(mob?.8:.37),vh*(mob?.5:.62));HS.H=HS.W*.6;HS.k=HS.W/520;
+  const st=$('stack');st.style.setProperty('--cw',HS.W+'px');st.style.setProperty('--ch',HS.H+'px');
+  $('zone').style.setProperty('--zw',Math.round(HS.W*1.22)+'px');
+  $('hero').style.setProperty('--side',Math.max(180,Math.floor(vw/2-HS.W/2-64))+'px');heroTarget();
+}
+function heroTarget(){HS.target=clamp(HS.target,0,Math.max(HS.list.length-1,0));heroKick()}
+function heroKick(){if(!HS.raf)HS.raf=requestAnimationFrame(heroFrame)}
+function heroFrame(){
+  HS.raf=0;const diff=HS.target-HS.pos;
+  HS.pos=(REDUCE||Math.abs(diff)<.002)?HS.target:HS.pos+diff*.13;
+  heroPaint();if(HS.pos!==HS.target)heroKick();
+}
+function heroPaint(){
+  const n=HS.list.length,k=HS.k;
+  HS.list.forEach((p,i)=>{
+    const el=hc[p.id],d=i-HS.pos;
+    if(d<-1.5||d>12.5){el.style.visibility='hidden';return}
+    el.style.visibility='visible';
+    let y,s,rx,o,sh=0;
+    if(d>=0){y=-74*k*(1-Math.pow(.865,d))/.135;s=Math.pow(.94,d);rx=54*sm(clamp(d,0,1));o=1-clamp((d-9)/3.5,0,1);sh=clamp(d*.05,0,.45)}
+    else{const t=-d;y=t*HS.H*1.15;s=1+t*.05;rx=-t*14;o=1-clamp(t/.55,0,1)}
+    el.style.transform=`translate3d(0,${y.toFixed(1)}px,0) perspective(${(1500*k).toFixed(0)}px) rotateX(${rx.toFixed(2)}deg) scale(${s.toFixed(4)})`;
+    el.style.opacity=o.toFixed(3);el.style.zIndex=Math.round((30-d)*10);el.style.setProperty('--sh',sh.toFixed(3));
+    el.classList.toggle('focus',Math.abs(d)<.5);
+  });
+  $('hprog').style.width=(n>1?HS.pos/(n-1)*100:100)+'%';
+  const idx=Math.round(HS.pos);if(idx!==HS.idx){HS.idx=idx;heroDetail()}
+  $('hhint').style.opacity=HS.pos<.4?1:0;
+}
+function heroDetail(){
+  const hr=$('hr'),p=HS.list[HS.idx];
+  if(!p){hr.innerHTML='';return}
+  const who=(p.requesters||[]).join(', '),L=(p.links||[]).filter(l=>l&&l.url),skip=/brief|kick|record|reference|guide/i;
+  const f=L.find(l=>/final|deliver|export|\bEXT\b/i.test(l.label||'')&&!skip.test(l.label||''))||L.find(l=>!skip.test(l.label||''));
+  hr.innerHTML=`<div class="idx swap">${String(HS.idx+1).padStart(2,'0')}<small>/ ${HS.list.length}</small></div>
+    ${who?`<p class="who swap">Submitted by ${esc(who)}${p.team_inferred?'':''}</p>`:''}
+    <p class="sum swap">${esc(p.summary||'')}</p>
+    ${p.fb?`<p class="fbq swap">“${esc(p.fb.quote)}”<small>${esc(p.fb.who)}, Strava</small></p>`:''}
+    <div class="acts swap">${f?`<a class="btn ${live(p)?'btn--ghost':''}" href="${esc(f.url)}" target="_blank" rel="noopener">${live(p)?'Working files':'Final files'} ↗</a>`:''}<button class="btn btn--ghost" id="seeData">See in data ↓</button></div>`;
+  $('seeData').onclick=()=>openInData(p);
+}
+function openInData(p){
+  stopPlay();state.t=MAXT;$('t').value=MAXT;$('tOut').textContent='8 Dec';
+  state.sel=p.id;panelKey=null;render();
+  document.getElementById('explore').scrollIntoView({behavior:REDUCE?'auto':'smooth'});
+}
+function scrollToIdx(i){HS.target=clamp(i,0,Math.max(HS.list.length-1,0));heroKick()}
+function heroSync(){
+  const key=[state.team,state.q,state.min,state.order].join('|');
+  if(key===HS.key)return;const first=HS.key==='';HS.key=key;
+  HS.list=base().sort(ORD[state.order]);
+  const inSet=new Set(HS.list.map(p=>p.id));
+  DATA.forEach(p=>{if(!inSet.has(p.id)){hc[p.id].style.display='none'}else hc[p.id].style.display=''});
+  HS.list.forEach((p,i)=>hc[p.id].querySelector('.hc-n').textContent=String(i+1).padStart(2,'0'));
+  $('hempty').classList.toggle('on',!HS.list.length);
+  tween('sN',HS.list.length,n=>n);tween('sB',HS.list.reduce((a,p)=>a+p._s,0),usd);
+  document.querySelectorAll('#ord button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===state.order));
+  heroLayout();
+  HS.target=0;if(!first)HS.pos=0;HS.idx=-1;heroTarget();if(first)HS.pos=0;heroPaint();
+}
+$('ord').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.order=b.dataset.o;render()});
+$('stack').addEventListener('click',e=>{const el=e.target.closest('.hc');if(!el)return;const i=HS.list.findIndex(p=>p.id===+el.dataset.id);
+  if(i>=0)openInData(HS.list[i])});
+addEventListener('resize',()=>{clearTimeout(HS.rt);HS.rt=setTimeout(heroLayout,100)});
+/* cards only move while the cursor is over them; the rest of the page scrolls normally */
+const zone=$('zone'),pin=document.querySelector('.pin');
+let wIdle=0,lastCap=0,over=false;
+const inZone=e=>!!e.target.closest('.zone,.hc');
+pin.addEventListener('wheel',e=>{
+  if(!inZone(e)||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)*1.5)return;
+  const n=HS.list.length;if(n<2)return;
+  const dy=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1),now=performance.now();
+  const atEnd=(dy>0&&HS.target>=n-1-.001)||(dy<0&&HS.target<=.001);
+  if(atEnd){ if(now-lastCap<320){e.preventDefault();lastCap=now}return } /* swallow trackpad momentum, then let the page scroll */
+  e.preventDefault();lastCap=now;
+  HS.target=clamp(HS.target+dy/(REDUCE?60:170),0,n-1);heroKick();
+  clearTimeout(wIdle);wIdle=setTimeout(()=>{HS.target=Math.round(HS.target);heroKick()},160);
+},{passive:false});
+pin.addEventListener('mouseover',e=>{const o=inZone(e);if(o!==over){over=o;zone.classList.toggle('on',o)}});
+pin.addEventListener('mouseleave',()=>{over=false;zone.classList.remove('on')});
+let tx=null,ty=null;
+pin.addEventListener('touchstart',e=>{if(!inZone(e)){tx=null;return}tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+pin.addEventListener('touchmove',e=>{if(tx==null)return;const x=e.touches[0].clientX,y=e.touches[0].clientY,dx=x-tx,dy=y-ty;
+  if(Math.abs(dx)>Math.abs(dy)){HS.target=clamp(HS.target-dx/110,0,Math.max(HS.list.length-1,0));heroKick()}tx=x;ty=y},{passive:true});
+pin.addEventListener('touchend',()=>{if(tx!=null){HS.target=Math.round(HS.target);heroKick()}tx=null});
+zone.addEventListener('keydown',e=>{const i=Math.round(HS.target);
+  if(['ArrowRight','ArrowDown'].includes(e.key)){e.preventDefault();scrollToIdx(i+1)}
+  if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();scrollToIdx(i-1)}
+  if(e.key==='Enter'&&HS.list[i])openInData(HS.list[i])});
+$('goExplore').onclick=e=>{e.preventDefault();$('explore').scrollIntoView({behavior:REDUCE?'auto':'smooth'})};
+
+/* ---- boot with staggered entrance ---- */
+const cv0=$('canvas');cv0.classList.add('noanim');
+document.fonts&&document.fonts.ready;
+render();
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  cv0.classList.remove('noanim');
+  DATA.forEach((p,i)=>{const d=(REDUCE?0:i*16)+'ms';const e=els[p.id];[e.mk,e.nm,e.am].forEach(x=>x.style.transitionDelay=d)});
+  cv0.classList.remove('boot');
+  setTimeout(()=>DATA.forEach(p=>{const e=els[p.id];[e.mk,e.nm,e.am].forEach(x=>x.style.transitionDelay='')}),1800);
+}));
+</script>
+</body>
+</html>
